@@ -1,0 +1,62 @@
+{
+  "DR-001-end-bracket": {
+    "volume_mm3": 3290.448,
+    "bounds_mm": [
+      12.0,
+      38.001,
+      10.4
+    ],
+    "solid_count": 1,
+    "brep_valid": true
+  },
+  "DR-001-clamp-jaw": {
+    "volume_mm3": 617.484,
+    "bounds_mm": [
+      12.0,
+      6.801,
+      10.4
+    ],
+    "solid_count": 1,
+    "brep_valid": true
+  },
+  "DR-003-section-divider": {
+    "volume_mm3": 12768.448,
+    "bounds_mm": [
+      12.0,
+      58.0,
+      62.4
+    ],
+    "solid_count": 1,
+    "brep_valid": true
+  },
+  "DR-004-label-carrier": {
+    "volume_mm3": 6574.248,
+    "bounds_mm": [
+      16.0,
+      45.0,
+      35.2
+    ],
+    "solid_count": 1,
+    "brep_valid": true
+  },
+  "DR-005-labeled-group-divider": {
+    "volume_mm3": 14694.748,
+    "bounds_mm": [
+      16.0,
+      58.0,
+      65.2
+    ],
+    "solid_count": 1,
+    "brep_valid": true
+  },
+  "DR-005-label-insert": {
+    "volume_mm3": 359.352,
+    "bounds_mm": [
+      12.4,
+      41.4,
+      0.7
+    ],
+    "solid_count": 1,
+    "brep_valid": true
+  }
+}

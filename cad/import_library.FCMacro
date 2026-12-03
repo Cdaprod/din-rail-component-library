@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# Run in FreeCAD GUI: Macro -> Macros -> Execute. Select extracted repository directory.
+# Imports STEP solids and creates one editable reference document; parametric authority is Python/JSON.
+import os,json,FreeCAD as App,Part
+from PySide import QtWidgets
+root=QtWidgets.QFileDialog.getExistingDirectory(None,'Select DIN rail component library root')
+if root:
+    doc=App.newDocument('DINRailComponentLibrary')
+    sheet=doc.addObject('Spreadsheet::Sheet','Parameters')
+    sheet.set('A1','Parameter');sheet.set('B1','Value (mm)')
+    with open(os.path.join(root,'cad','parameters.json')) as f: params=json.load(f)
+    for i,(k,v) in enumerate(params.items(),2):
+        sheet.set('A'+str(i),k);sheet.set('B'+str(i),str(v));sheet.setAlias('B'+str(i),k)
+    group=doc.addObject('App::DocumentObjectGroup','ReferenceSolids')
+    for i,name in enumerate(sorted(os.listdir(os.path.join(root,'exports','STEP')))):
+        if not name.endswith('.step'): continue
+        obj=doc.addObject('Part::Feature','Component'+str(i+1));obj.Label=name[:-5];obj.Shape=Part.read(os.path.join(root,'exports','STEP',name));obj.Placement.Base.x=i*85;group.addObject(obj)
+    doc.recompute();Gui.activeDocument().activeView().viewAxonometric();Gui.activeDocument().activeView().fitAll()
+    doc.saveAs(os.path.join(root,'cad','din_rail_component_library.FCStd'))

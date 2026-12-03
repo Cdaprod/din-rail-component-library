@@ -1,0 +1,45 @@
+{
+  "DR-001-end-bracket": {
+    "step_valid": true,
+    "stl_watertight": true,
+    "stl_winding_consistent": true,
+    "relative_volume_error": 1.1409062365896332e-05,
+    "3mf_roundtrip_valid": true
+  },
+  "DR-001-clamp-jaw": {
+    "step_valid": true,
+    "stl_watertight": true,
+    "stl_winding_consistent": true,
+    "relative_volume_error": 4.384869049518555e-05,
+    "3mf_roundtrip_valid": true
+  },
+  "DR-003-section-divider": {
+    "step_valid": true,
+    "stl_watertight": true,
+    "stl_winding_consistent": true,
+    "relative_volume_error": 2.9241487589254213e-06,
+    "3mf_roundtrip_valid": true
+  },
+  "DR-004-label-carrier": {
+    "step_valid": true,
+    "stl_watertight": true,
+    "stl_winding_consistent": true,
+    "relative_volume_error": 5.713085026130425e-06,
+    "3mf_roundtrip_valid": true
+  },
+  "DR-005-labeled-group-divider": {
+    "step_valid": true,
+    "stl_watertight": true,
+    "stl_winding_consistent": true,
+    "relative_volume_error": 2.6168386661704556e-06,
+    "3mf_roundtrip_valid": true
+  },
+  "DR-005-label-insert": {
+    "step_valid": true,
+    "stl_watertight": true,
+    "stl_winding_consistent": true,
+    "relative_volume_error": 1.0936608807195684e-08,
+    "3mf_roundtrip_valid": true
+  },
+  "nominal_flange_interference_mm3": 0
+}

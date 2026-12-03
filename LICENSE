@@ -1,0 +1,16 @@
+DIN Rail Component Library — licensing notice
+
+Copyright (c) 2026 Cdaprod. Proposed licensing for publication by the owner.
+
+Hardware source (cad/, scripts/generate.py, components/ and hardware/), and
+fabrication exports (exports/STEP, exports/STL, exports/3MF):
+  CERN-OHL-P-2.0; see LICENSES/CERN-OHL-P-2.0.txt.
+
+Software tooling (other scripts, FreeCAD import macro, HTML viewer code,
+workflow files): MIT; see LICENSES/MIT.txt. Embedded design meshes remain
+under the hardware license.
+
+Documentation and preview images: CC-BY-4.0; see LICENSES/CC-BY-4.0.txt.
+
+Source location: https://github.com/Cdaprod/din-rail-component-library
+No endorsement by CERN is implied. Prototype designs are not safety-rated.

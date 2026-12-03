@@ -1,0 +1,22 @@
+{
+  "rail_width": 35.0,
+  "rail_height": 7.5,
+  "flange_thickness_assumed": 1.0,
+  "fit_clearance": 0.30,
+  "foot_width": 12.0,
+  "foot_height": 7.0,
+  "hook_engagement": 1.5,
+  "hook_wall": 3.0,
+  "toe_thickness": 1.8,
+  "screw_clearance_diameter": 3.4,
+  "insert_pilot_diameter": 4.0,
+  "insert_depth": 5.0,
+  "divider_thickness": 3.0,
+  "divider_depth": 58.0,
+  "divider_height": 52.0,
+  "label_length": 42.0,
+  "label_width": 13.0,
+  "label_recess": 0.7,
+  "label_border": 1.5,
+  "label_deck_thickness": 2.8
+}
