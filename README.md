@@ -4,26 +4,26 @@ Parametric DIN rail mechanical accessories, terminal-block section dividers and 
 
 ![Actual generated component geometry](previews/components.png)
 
-**V0.3.0 · mechanical fit prototype · millimetres**
+**V0.4.0 · mechanical fit prototype · millimetres**
 
 ## Start here
 
-Open `index.html` in a browser to inspect all twelve embedded models offline. Import STEP into FreeCAD for inspection or STL / 3MF into OrcaSlicer. No slicer settings are embedded in the 3MF files. The prototype assumes nominal TH35-7.5 rail with a 1 mm lip; measure before printing.
+Open `index.html` in a browser to inspect all thirteen embedded models offline. Import STEP into FreeCAD for inspection or STL / 3MF into OrcaSlicer. No slicer settings are embedded in the 3MF files. The prototype assumes nominal TH35-7.5 rail with a 1 mm lip; measure before printing.
 
 | ID | Component | Status |
 |---|---|---|
 | DR-001 | End bracket and separate screw-actuated jaw | CAD prototype |
 | DR-002 | Manufacturer-specific end cover reference | Deferred: exact block needed; use rated commercial cover |
-| DR-003 | 2.4 mm opposed-lever divider + three mechanism studies + three legacy coupons | CAD prototype |
+| DR-003 | 2.4 mm single-side release divider + four mechanism studies + three legacy coupons | CAD prototype |
 | DR-004 | Raised label carrier, uses DR-001 jaw | CAD prototype |
-| DR-005 | 2.4 mm opposed-lever group divider with in-plane label tab; legacy insert for DR-004 | CAD prototype |
+| DR-005 | 2.4 mm single-side release group divider with in-plane label tab; legacy insert for DR-004 | CAD prototype |
 | DR-006 | PCB mounting adapter | Planned: Doesbot hole pattern required |
 | DR-007 | Cable guide | Planned |
 | DR-008 | Universal device adapter | Planned |
 
 ## Thin partitions
 
-DR-003 and DR-005 use the opposed-lever prototype. Three new coupon topologies compare dual cantilevers, folded springs and opposed counter-levers; the original three V0.2 fit coupons remain reference controls. Use the Mechanism button for actual generated planar geometry, nominal rail overlay, prescribed insertion, seating and release states. These are kinematic displacement studies, not force solutions. See [mechanism studies](docs/mechanisms.md).
+DR-003 and DR-005 use the single-side lever: a broad exterior press face opens only the active hook; the fixed passive hook supports a tilt-and-slide release. The three bilateral V0.3 topology coupons and three V0.2 coupons remain experimental controls, not preferred mechanisms. Use the Mechanism button for actual generated planar geometry, nominal rail overlay, prescribed insertion, seating and release states. These are kinematic displacement studies, not force solutions. See [mechanism studies](docs/mechanisms.md).
 
 ## Build from source
 

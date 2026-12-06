@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
+  "version": "0.4.0",
   "components": [
     {
       "id": "DR-001",
@@ -13,7 +13,7 @@
     },
     {
       "id": "DR-003",
-      "name": "Opposed-lever section divider, three topology studies, three legacy fit coupons",
+      "name": "Single-side release section divider, four mechanism studies, three legacy fit coupons",
       "status": "prototype"
     },
     {
@@ -23,7 +23,7 @@
     },
     {
       "id": "DR-005",
-      "name": "Opposed-lever labeled group divider",
+      "name": "Single-side release labeled group divider",
       "status": "prototype"
     },
     {

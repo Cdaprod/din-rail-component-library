@@ -30,13 +30,13 @@ def shapes(p):
     # Thin partitions do not inherit the clamp, screw bore, or stiffening ribs.
     s=p['divider_thickness']/2  # legacy DR-004 carrier only
     q=profiles()
-    divider=model(p,q,'opposed_lever')
+    divider=model(p,q,'single_side_lever')
     def deck(solid,deck_z):
         a=p['label_width']/2; b=p['label_length']/2; r=p['label_border']; thick=p['label_deck_thickness']; recess=p['label_recess']
         solid=solid.union(box(-a-r,a+r,-b-r,b+r,deck_z-0.5,deck_z+thick))
         return solid.cut(box(-a,a,-b,b,deck_z+thick-recess,deck_z+thick+0.1))
     marker=deck(base.union(box(-s,s,-10,10,z1-0.5,z1+22)),z1+22)
-    group=model(p,q,'opposed_lever',labeled=True)
+    group=model(p,q,'single_side_lever',labeled=True)
     a=p['label_width']/2-c; b=p['label_length']/2-c
     label=box(-a,a,-b,b,0,p['label_recess'])
     # Legacy insert remains compatible with DR-004, not the thin DR-005 tab.

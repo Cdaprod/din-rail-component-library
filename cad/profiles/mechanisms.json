@@ -17,5 +17,9 @@
   "lever_pivot_z": 7,
   "hinge_beam": 1.4,
   "lever_handle_z": 15.5,
-  "lever_angle_deg": 15
+  "lever_angle_deg": 15,
+  "single_handle_inset": 1.2,
+  "single_pivot_angle_deg": 10,
+  "single_tangent_slide": 2,
+  "single_withdrawal": 10
 }

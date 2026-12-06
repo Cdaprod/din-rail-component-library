@@ -3,12 +3,12 @@
 State shapes prescribe displacement, not elastic equilibrium or FEA.
 """
 import json, pathlib
-from shapely.geometry import Polygon, LineString, box
+from shapely.geometry import Polygon, LineString, Point, box
 from shapely.ops import unary_union
 from shapely.affinity import scale, translate, rotate
 import cadquery as cq
 ROOT=pathlib.Path(__file__).resolve().parents[1]
-FAMILIES=('dual_cantilever','folded_flexure','opposed_lever')
+FAMILIES=('dual_cantilever','folded_flexure','opposed_lever','single_side_lever')
 COUPONS={f'DR-003-mechanism-{f.replace("_","-")}':f for f in FAMILIES}
 
 def profiles():
@@ -23,6 +23,8 @@ def rail_profile(p,q):
     return unary_union([box(-w,-t,-v,0),box(v,-t,w,0),box(-v,-h,-v+t,0),box(v-t,-h,v,0),box(-v,-h,v,-h+t)])
 
 def section(p,q,family,*,coupon=False,labeled=False,opening=0.,seating=0.):
+    if family=='single_side_lever':
+        return single_side(p,q,coupon=coupon,labeled=labeled,opening=opening,seating=seating)
     assert 0<=opening<=1 and 0<=seating<=1
     w=p['rail_width']/2; t=p['flange_thickness_assumed']; d=p['divider_depth']/2
     c=p['fit_clearance']; e=q['engagement']; b=q['beam']; y=w+c+b/2
@@ -73,6 +75,40 @@ def section(p,q,family,*,coupon=False,labeled=False,opening=0.,seating=0.):
     assert solid.geom_type=='Polygon' and solid.is_valid,(family,solid.geom_type)
     return {'shape':solid,'rigid':rigid,'jaws':jaws,'seats':seats,'root':root_point,'actuator':actuator,'jaw_stop':jaw_stop,'seat_stop':seat_stop,'positive_jaw':jaw,'positive_seat':seat}
 
+def single_side(p,q,*,coupon=False,labeled=False,opening=0.,seating=0.):
+    """One exterior actuator, one rigid passive toe, two independent seating pads."""
+    assert 0<=opening<=1 and 0<=seating<=1
+    w=p['rail_width']/2; t=p['flange_thickness_assumed']; d=p['divider_depth']/2
+    c=p['fit_clearance']; e=q['engagement']; b=q['beam']; y=w+c+b/2
+    under=-t-q['shoulder_clearance']; tip=w-e; bottom=under-q['toe_height']
+    roof=q['roof_z']; top=26 if coupon else c+p['foot_height']+p['divider_height']
+    assert top>roof and d>y+5
+    fixed=[box(-d,roof,d,top),box(-4,2.4,4,roof+.2)]
+    if labeled: fixed.append(box(-p['snap_label_length']/2,top-.2,p['snap_label_length']/2,top+p['snap_label_height']))
+    sy=w-2; z=q['seat_beam_z']; sb=q['seat_beam']; lift=q['seat_preload']*seating
+    seat=unary_union([strip([(3,z),(8,z),(12,z+lift*.5),(sy,z+lift)],sb),box(sy-q['pad_width']/2,-q['seat_preload']+lift,sy+q['pad_width']/2,z+lift)])
+    seat_stop=box(3,z+sb/2+q['seat_preload']+q['seat_stop_extra'],sy+1,z+sb/2+q['seat_preload']+q['seat_stop_extra']+1.2)
+    mirror=lambda g:scale(g,xfact=-1,yfact=1,origin=(0,0))
+    fixed.extend([seat_stop,mirror(seat_stop)])
+    hook=Polygon([(tip,under),(y+b/2,under),(y+b/2,bottom),(y-.3,bottom),(tip,under-.25)])
+    passive=unary_union([mirror(hook),box(-y-b/2,bottom,-w-c,roof+.2)])
+    fixed.append(passive)
+    pivot=(y,q['lever_pivot_z']); angle=q['lever_angle_deg']*opening
+    fixed.append(box(3,pivot[1]-.7,q['lever_root_y'],pivot[1]+1.1))
+    hinge=strip([(q['lever_root_y']-.3,pivot[1]),(pivot[0],pivot[1])],q['hinge_beam'])
+    hz=q['lever_handle_z']; edge=d-q['single_handle_inset']
+    assert edge>y+2
+    # Wide exterior press face is in the divider plane; no additional X footprint.
+    lever=unary_union([strip([(y,under),(y,pivot[1]),(y,hz)],b),hook,box(y-.4,hz-1.2,edge,hz+.3)])
+    moving=rotate(lever,angle,origin=pivot)
+    stopx=rotate(lever,q['lever_angle_deg'],origin=pivot).intersection(box(0,hz-1.7,d+5,hz+2)).bounds[0]-.12
+    stop=box(stopx-1.5,hz-1.5,stopx,roof+.2); fixed.append(stop)
+    jaw=unary_union([hinge,moving]); rigid=unary_union(fixed); seats=unary_union([seat,mirror(seat)])
+    solid=unary_union([rigid,jaw,seats]); assert solid.geom_type=='Polygon' and solid.is_valid
+    act=rotate(Point(edge,hz-.45),angle,origin=pivot)
+    return {'shape':solid,'rigid':rigid,'jaws':jaw,'seats':seats,'root':list(pivot),'actuator':[act.x,act.y],
+      'passive_pivot':[-tip,under],'passive':passive,'jaw_stop':stop,'seat_stop':seat_stop,'positive_jaw':jaw,'positive_seat':seat}
+
 def extrude(poly,width):
     wp=cq.Workplane('YZ',origin=(-width/2,0,0))
     for ring in [poly.exterior,*poly.interiors]:
@@ -84,5 +120,5 @@ def model(p,q,family,**kwargs):
 
 def studies():
     return {**{name:(family,True,False) for name,family in COUPONS.items()},
-            'DR-003-section-divider':('opposed_lever',False,False),
-            'DR-005-labeled-group-divider':('opposed_lever',False,True)}
+            'DR-003-section-divider':('single_side_lever',False,False),
+            'DR-005-labeled-group-divider':('single_side_lever',False,True)}
