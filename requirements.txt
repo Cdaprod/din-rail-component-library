@@ -4,3 +4,4 @@ numpy>=1.26
 matplotlib>=3.8
 networkx>=3.4,<4
 lxml>=5,<7
+shapely>=2.0,<3

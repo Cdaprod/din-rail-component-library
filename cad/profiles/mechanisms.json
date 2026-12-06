@@ -1,0 +1,21 @@
+{
+  "rail_web_half_width": 12.5,
+  "engagement": 1,
+  "beam": 1.6,
+  "shoulder_clearance": 0.02,
+  "toe_height": 1.8,
+  "roof_z": 22,
+  "seat_beam_z": 2.2,
+  "seat_beam": 1.2,
+  "seat_preload": 0.3,
+  "seat_stop_extra": 0.35,
+  "pad_width": 1.8,
+  "release_travel": 1.8,
+  "dual_root_z": 11.5,
+  "folded_root_z": 8.8,
+  "lever_root_y": 12.8,
+  "lever_pivot_z": 7,
+  "hinge_beam": 1.4,
+  "lever_handle_z": 15.5,
+  "lever_angle_deg": 15
+}

@@ -4,3 +4,5 @@ Use your existing Neptune 2 / OrcaSlicer 0.4 mm nozzle profile as a starting poi
 
 ## Thin profiles
 Orient the broad YZ profile flat on the bed (rotate about Y by 90 degrees); X becomes the build height. Print coupons first; use perimeter-dominant slicing, check that the thin flexure is resolved by continuous toolpaths, and ensure the rounded relief slot is unobstructed. PLA is suitable only for initial loose-rail fit experiments; PETG is a candidate for flexure tests, not a qualified cabinet material. Inspect root cracking, creep/permanent set and layer separation. Do not use printed parts as rated insulation or retention.
+
+V0.3.0 mechanism coupons add independent seating beams and actuation shoulders. Verify all relief gaps remain open in the slicer, test only on a loose unpowered rail and record force and permanent set. The free-state STL is the print geometry; the viewer's displaced states are not print files.
