@@ -47,4 +47,7 @@ Not electrically certified, load-rated or fire-rated. Printed components are sup
 Hardware CERN-OHL-P-2.0; general tooling MIT; documentation CC-BY-4.0. See [LICENSE](LICENSE) and [LICENSES](LICENSES/). Hardware generator and embedded meshes remain under hardware license. Copyright 2026 Cdaprod, proposed for adoption by repository owner.
 
 ## V0.5 unilateral group marker
-DR-005 adds a 12 mm one-sided top-facing label flange to the unchanged 2.4 mm DR-003 profile. The opposite face stays flush. Print on the flush face; the flange builds in subsequent layers. Mechanism mode shows the unchanged planar mounting profile, not the axial flange. Label surface is blank for adhesive or separately printed wording; integral raised lettering is not included. Verify neighboring device and removal clearance on a loose unpowered rail.
+DR-005 adds a 5.9 mm default one-sided top-facing label flange to the unchanged 2.4 mm DR-003 profile. The opposite face stays flush. Print on the flush face; the flange builds in subsequent layers. Mechanism mode shows the unchanged planar mounting profile, not the axial flange. Label surface is blank for adhesive or separately printed wording; integral raised lettering is not included. Verify neighboring device and removal clearance on a loose unpowered rail.
+
+### Pitch-constrained group markers
+Default DR-005 targets a nominal 6.2 mm neighboring block. Variants P52, P62, P82, P102 and P175 target 5.2, 6.2, 8.2, 10.2 and 17.5 mm pitches. Projection equals pitch minus 0.3 mm edge clearance. All share the unchanged DR-003 base. These are nominal widths, not verified hardware compatibility; check vertical clearance, wire/screw access, fuse opening and removal sweep on loose unpowered rail. Label faces remain blank.

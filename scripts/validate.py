@@ -2,7 +2,7 @@
 import json, pathlib
 import cadquery as cq
 import trimesh
-from generate import P, shapes, box
+from generate import P, shapes, box, group_pitches
 from mechanisms import studies
 from kinematics import build
 ROOT=pathlib.Path(__file__).resolve().parents[1]
@@ -23,7 +23,7 @@ for name, model in models.items():
 # Nominal flange envelope only; actual rail lip geometry must be measured.
 w=P['rail_width']/2;t=P['flange_thickness_assumed'];rail=box(-50,50,-w,w,-t,0)
 for name in models:
-    if name == 'DR-005-label-insert' or name in studies(): continue
+    if name == 'DR-005-label-insert' or name in studies() or name in group_pitches(P): continue
     assert models[name].val().intersect(rail.val()).Volume()<1e-6, name
 report['nominal_flange_interference_mm3']=0
 # Check source AND exported STEP for the actual thin envelope, both undercuts,
@@ -52,11 +52,11 @@ for name, model in models.items():
         'physical_fit_verified':False})
 
 mechanisms,_=build(P)
-for name in studies():
+for name in dict.fromkeys([*studies(),*group_pitches(P)]):
     mesh=trimesh.load_mesh(ROOT/'exports/STL'/f'{name}.stl')
     width=P['partition_thickness']
-    if name=='DR-005-labeled-group-divider':
-        projection=P['group_flange_projection']; thick=P['group_flange_thickness']
+    if name in group_pitches(P):
+        pitch=group_pitches(P)[name]; projection=pitch-P['group_edge_clearance']; thick=P['group_flange_thickness']
         top=P['fit_clearance']+P['foot_height']+P['divider_height']
         half=width/2; side=P['group_flange_side']
         assert abs(mesh.extents[0]-width-projection)<1e-5,name
@@ -67,9 +67,9 @@ for name in studies():
         bb=added.BoundingBox()
         assert bb.zmin>=top-thick-1e-6
         assert (bb.xmin>=half-1e-6 if side==1 else bb.xmax<=-half+1e-6)
-        report[name]['unilateral_flange']={'projection_mm':projection,'thickness_mm':thick,'side':side,'base_preserved':True,'neighbor_clearance_verified':False}
+        report[name]['unilateral_flange']={'terminal_pitch_mm':pitch,'edge_clearance_mm':P['group_edge_clearance'],'projection_mm':projection,'thickness_mm':thick,'side':side,'base_preserved':True,'neighbor_clearance_verified':False}
     else:
         assert abs(mesh.extents[0]-width)<1e-5,name
-    report[name].update({'axial_thickness_mm':P['partition_thickness'],'mechanism_checks':mechanisms[name]})
+    report[name].update({'axial_thickness_mm':P['partition_thickness'],'mechanism_checks':mechanisms[name if name in mechanisms else 'DR-005-labeled-group-divider']})
 (ROOT/'exports/validation-report.json').write_text(json.dumps(report,indent=2)+'\n')
 print('Validated',len(models),'STEP/STL/3MF models; legacy flange envelope clear; new mechanism states checked separately.')

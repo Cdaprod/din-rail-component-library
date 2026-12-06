@@ -31,3 +31,5 @@
 - JSON parameter authority, CadQuery generator, STEP/STL/3MF round-trip checks and self-contained preview.
 - FreeCAD STEP import macro; not yet tested in FreeCAD.
 - Hardware measurements and bench qualification pending.
+
+- DR-005 pitch-derived flange variants: 5.2, 6.2, 8.2, 10.2 and 17.5 mm; default 6.2 mm, 0.3 mm edge clearance.
