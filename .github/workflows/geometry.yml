@@ -3,8 +3,6 @@ on: [push, pull_request]
 jobs:
   validate:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,13 +20,3 @@ jobs:
             previews/
             index.html
           if-no-files-found: error
-      - name: Publish validated feature-branch geometry
-        if: github.event_name == 'push' && github.ref == 'refs/heads/feat/single-sided-release'
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add exports/ previews/ index.html
-          if ! git diff --cached --quiet; then
-            git commit -m "Regenerate V0.4.0 single-side release geometry and viewer"
-            git push origin HEAD:refs/heads/feat/single-sided-release
-          fi
