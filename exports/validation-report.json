@@ -64,10 +64,12 @@
       "terminal_pitch_mm": 6.2,
       "edge_clearance_mm": 0.3,
       "projection_mm": 5.9,
-      "thickness_mm": 1.6,
+      "label_surface_length_mm": 42.0,
+      "flange_thickness_mm": 1.6,
       "side": 1,
       "base_preserved": true,
-      "neighbor_clearance_verified": false
+      "neighbor_clearance_verified": false,
+      "release_sweep_with_real_neighbor_verified": false
     },
     "axial_thickness_mm": 2.4,
     "mechanism_checks": {
@@ -101,16 +103,18 @@
     "step_valid": true,
     "stl_watertight": true,
     "stl_winding_consistent": true,
-    "relative_volume_error": 2.703266418495726e-08,
+    "relative_volume_error": 2.703266461471904e-08,
     "3mf_roundtrip_valid": true,
     "unilateral_flange": {
       "terminal_pitch_mm": 5.2,
       "edge_clearance_mm": 0.3,
       "projection_mm": 4.9,
-      "thickness_mm": 1.6,
+      "label_surface_length_mm": 42.0,
+      "flange_thickness_mm": 1.6,
       "side": 1,
       "base_preserved": true,
-      "neighbor_clearance_verified": false
+      "neighbor_clearance_verified": false,
+      "release_sweep_with_real_neighbor_verified": false
     },
     "axial_thickness_mm": 2.4,
     "mechanism_checks": {
@@ -150,10 +154,12 @@
       "terminal_pitch_mm": 6.2,
       "edge_clearance_mm": 0.3,
       "projection_mm": 5.9,
-      "thickness_mm": 1.6,
+      "label_surface_length_mm": 42.0,
+      "flange_thickness_mm": 1.6,
       "side": 1,
       "base_preserved": true,
-      "neighbor_clearance_verified": false
+      "neighbor_clearance_verified": false,
+      "release_sweep_with_real_neighbor_verified": false
     },
     "axial_thickness_mm": 2.4,
     "mechanism_checks": {
@@ -187,16 +193,18 @@
     "step_valid": true,
     "stl_watertight": true,
     "stl_winding_consistent": true,
-    "relative_volume_error": 5.065974716150651e-08,
+    "relative_volume_error": 5.065974743919662e-08,
     "3mf_roundtrip_valid": true,
     "unilateral_flange": {
       "terminal_pitch_mm": 8.2,
       "edge_clearance_mm": 0.3,
       "projection_mm": 7.8999999999999995,
-      "thickness_mm": 1.6,
+      "label_surface_length_mm": 42.0,
+      "flange_thickness_mm": 1.6,
       "side": 1,
       "base_preserved": true,
-      "neighbor_clearance_verified": false
+      "neighbor_clearance_verified": false,
+      "release_sweep_with_real_neighbor_verified": false
     },
     "axial_thickness_mm": 2.4,
     "mechanism_checks": {
@@ -230,16 +238,18 @@
     "step_valid": true,
     "stl_watertight": true,
     "stl_winding_consistent": true,
-    "relative_volume_error": 6.881505919818165e-08,
+    "relative_volume_error": 6.881506001450288e-08,
     "3mf_roundtrip_valid": true,
     "unilateral_flange": {
       "terminal_pitch_mm": 10.2,
       "edge_clearance_mm": 0.3,
       "projection_mm": 9.899999999999999,
-      "thickness_mm": 1.6,
+      "label_surface_length_mm": 42.0,
+      "flange_thickness_mm": 1.6,
       "side": 1,
       "base_preserved": true,
-      "neighbor_clearance_verified": false
+      "neighbor_clearance_verified": false,
+      "release_sweep_with_real_neighbor_verified": false
     },
     "axial_thickness_mm": 2.4,
     "mechanism_checks": {
@@ -273,16 +283,18 @@
     "step_valid": true,
     "stl_watertight": true,
     "stl_winding_consistent": true,
-    "relative_volume_error": 1.3645543929362465e-07,
+    "relative_volume_error": 1.3645543942037662e-07,
     "3mf_roundtrip_valid": true,
     "unilateral_flange": {
       "terminal_pitch_mm": 17.5,
       "edge_clearance_mm": 0.3,
       "projection_mm": 17.2,
-      "thickness_mm": 1.6,
+      "label_surface_length_mm": 42.0,
+      "flange_thickness_mm": 1.6,
       "side": 1,
       "base_preserved": true,
-      "neighbor_clearance_verified": false
+      "neighbor_clearance_verified": false,
+      "release_sweep_with_real_neighbor_verified": false
     },
     "axial_thickness_mm": 2.4,
     "mechanism_checks": {
