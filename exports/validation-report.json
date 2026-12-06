@@ -17,8 +17,14 @@
     "step_valid": true,
     "stl_watertight": true,
     "stl_winding_consistent": true,
-    "relative_volume_error": 2.9241487589254213e-06,
-    "3mf_roundtrip_valid": true
+    "relative_volume_error": 6.876200803465282e-07,
+    "3mf_roundtrip_valid": true,
+    "axial_thickness_mm": 2.4,
+    "both_hook_shoulders_present": true,
+    "relief_slot_clear": true,
+    "idealized_tip_travel_mm": 1.3,
+    "idealized_root_strain_fraction": 0.007800000000000001,
+    "physical_fit_verified": false
   },
   "DR-004-label-carrier": {
     "step_valid": true,
@@ -31,8 +37,14 @@
     "step_valid": true,
     "stl_watertight": true,
     "stl_winding_consistent": true,
-    "relative_volume_error": 2.6168386661704556e-06,
-    "3mf_roundtrip_valid": true
+    "relative_volume_error": 6.709663271356255e-07,
+    "3mf_roundtrip_valid": true,
+    "axial_thickness_mm": 2.4,
+    "both_hook_shoulders_present": true,
+    "relief_slot_clear": true,
+    "idealized_tip_travel_mm": 1.3,
+    "idealized_root_strain_fraction": 0.007800000000000001,
+    "physical_fit_verified": false
   },
   "DR-005-label-insert": {
     "step_valid": true,
@@ -40,6 +52,45 @@
     "stl_winding_consistent": true,
     "relative_volume_error": 1.0936608807195684e-08,
     "3mf_roundtrip_valid": true
+  },
+  "DR-003-fit-baseline": {
+    "step_valid": true,
+    "stl_watertight": true,
+    "stl_winding_consistent": true,
+    "relative_volume_error": 1.991827565262952e-06,
+    "3mf_roundtrip_valid": true,
+    "axial_thickness_mm": 2.4,
+    "both_hook_shoulders_present": true,
+    "relief_slot_clear": true,
+    "idealized_tip_travel_mm": 1.3,
+    "idealized_root_strain_fraction": 0.007800000000000001,
+    "physical_fit_verified": false
+  },
+  "DR-003-fit-soft": {
+    "step_valid": true,
+    "stl_watertight": true,
+    "stl_winding_consistent": true,
+    "relative_volume_error": 2.0190847553408716e-06,
+    "3mf_roundtrip_valid": true,
+    "axial_thickness_mm": 2.4,
+    "both_hook_shoulders_present": true,
+    "relief_slot_clear": true,
+    "idealized_tip_travel_mm": 1.3,
+    "idealized_root_strain_fraction": 0.005849999999999999,
+    "physical_fit_verified": false
+  },
+  "DR-003-fit-low-engagement": {
+    "step_valid": true,
+    "stl_watertight": true,
+    "stl_winding_consistent": true,
+    "relative_volume_error": 1.990849874522202e-06,
+    "3mf_roundtrip_valid": true,
+    "axial_thickness_mm": 2.4,
+    "both_hook_shoulders_present": true,
+    "relief_slot_clear": true,
+    "idealized_tip_travel_mm": 1.1,
+    "idealized_root_strain_fraction": 0.006600000000000002,
+    "physical_fit_verified": false
   },
   "nominal_flange_interference_mm3": 0
 }

@@ -20,9 +20,9 @@
     "brep_valid": true
   },
   "DR-003-section-divider": {
-    "volume_mm3": 12768.448,
+    "volume_mm3": 7475.93,
     "bounds_mm": [
-      12.0,
+      2.401,
       58.0,
       62.4
     ],
@@ -40,11 +40,11 @@
     "brep_valid": true
   },
   "DR-005-labeled-group-divider": {
-    "volume_mm3": 14694.748,
+    "volume_mm3": 8282.33,
     "bounds_mm": [
-      16.0,
+      2.401,
       58.0,
-      65.2
+      70.4
     ],
     "solid_count": 1,
     "brep_valid": true
@@ -55,6 +55,36 @@
       12.4,
       41.4,
       0.7
+    ],
+    "solid_count": 1,
+    "brep_valid": true
+  },
+  "DR-003-fit-baseline": {
+    "volume_mm3": 2590.01,
+    "bounds_mm": [
+      2.401,
+      58.0,
+      27.3
+    ],
+    "solid_count": 1,
+    "brep_valid": true
+  },
+  "DR-003-fit-soft": {
+    "volume_mm3": 2565.722,
+    "bounds_mm": [
+      2.401,
+      58.0,
+      27.3
+    ],
+    "solid_count": 1,
+    "brep_valid": true
+  },
+  "DR-003-fit-low-engagement": {
+    "volume_mm3": 2588.642,
+    "bounds_mm": [
+      2.401,
+      58.0,
+      27.3
     ],
     "solid_count": 1,
     "brep_valid": true

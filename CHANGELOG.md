@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 (prototype)
+- DR-003 and DR-005 now use a monolithic 2.4 mm YZ rail profile with two retention shoulders, a ramp and rounded compliant relief slot; previous 12 mm / 16 mm axial envelopes no longer apply.
+- Three fit coupons; static exported STEP thickness, shoulder and slot checks; idealized strain estimates only.
+- DR-001, DR-004 and the legacy label insert retain existing geometry. DR-005 loses its recessed deck and uses an in-plane label tab instead.
+- Offline viewer adds a YZ profile view; preview generation includes all nine models.
+- Physical rail measurements, insertion-path and fatigue qualification remain pending.
+
 ## 0.1.0
 - Initial bracket, removable jaw, divider, label carrier, labeled divider and insert.
 - JSON parameter authority, CadQuery generator, STEP/STL/3MF round-trip checks and self-contained preview.
