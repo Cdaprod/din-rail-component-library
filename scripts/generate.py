@@ -14,6 +14,18 @@ def box(x0,x1,y0,y1,z0,z1):
 def bore_y(y0,y1,z,diameter):
     return cq.Workplane(obj=cq.Solid.makeCylinder(diameter/2,y1-y0,cq.Vector(0,y0,z),cq.Vector(0,1,0)))
 
+def group_divider(p,q):
+    # Preserve the entire DR-003 mechanism; add material only at the rigid top.
+    base=model(p,q,'single_side_lever')
+    half=p['partition_thickness']/2
+    projection=p['group_flange_projection']; thick=p['group_flange_thickness']
+    length=p['group_flange_length']; side=p['group_flange_side']
+    top=p['fit_clearance']+p['foot_height']+p['divider_height']
+    assert side in (-1,1) and projection>0 and 0<thick<top-q['roof_z']
+    assert 0<length<=p['divider_depth']
+    x0,x1=(-half,half+projection) if side==1 else (-half-projection,half)
+    return base.union(box(x0,x1,-length/2,length/2,top-thick,top))
+
 def shapes(p):
     w=p['rail_width']/2; c=p['fit_clearance']; x=p['foot_width']/2; h=p['foot_height']; e=p['hook_engagement']; wall=p['hook_wall']; t=p['flange_thickness_assumed']; toe=p['toe_thickness']; z0=c; z1=h+c; screw_z=z0+h/2; under=-t-c; bottom=under-toe
     assert p['rail_height'] > -bottom, 'Hook must clear rail back plane'
@@ -36,7 +48,7 @@ def shapes(p):
         solid=solid.union(box(-a-r,a+r,-b-r,b+r,deck_z-0.5,deck_z+thick))
         return solid.cut(box(-a,a,-b,b,deck_z+thick-recess,deck_z+thick+0.1))
     marker=deck(base.union(box(-s,s,-10,10,z1-0.5,z1+22)),z1+22)
-    group=model(p,q,'single_side_lever',labeled=True)
+    group=group_divider(p,q)
     a=p['label_width']/2-c; b=p['label_length']/2-c
     label=box(-a,a,-b,b,0,p['label_recess'])
     # Legacy insert remains compatible with DR-004, not the thin DR-005 tab.

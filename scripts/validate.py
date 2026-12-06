@@ -54,7 +54,22 @@ for name, model in models.items():
 mechanisms,_=build(P)
 for name in studies():
     mesh=trimesh.load_mesh(ROOT/'exports/STL'/f'{name}.stl')
-    assert abs(mesh.extents[0]-P['partition_thickness'])<1e-5,name
+    width=P['partition_thickness']
+    if name=='DR-005-labeled-group-divider':
+        projection=P['group_flange_projection']; thick=P['group_flange_thickness']
+        top=P['fit_clearance']+P['foot_height']+P['divider_height']
+        half=width/2; side=P['group_flange_side']
+        assert abs(mesh.extents[0]-width-projection)<1e-5,name
+        group=models[name].val(); base=models['DR-003-section-divider'].val()
+        assert base.cut(group).Volume()<1e-6
+        added=group.cut(base)
+        assert abs(added.Volume()-projection*thick*P['group_flange_length'])<1e-5
+        bb=added.BoundingBox()
+        assert bb.zmin>=top-thick-1e-6
+        assert (bb.xmin>=half-1e-6 if side==1 else bb.xmax<=-half+1e-6)
+        report[name]['unilateral_flange']={'projection_mm':projection,'thickness_mm':thick,'side':side,'base_preserved':True,'neighbor_clearance_verified':False}
+    else:
+        assert abs(mesh.extents[0]-width)<1e-5,name
     report[name].update({'axial_thickness_mm':P['partition_thickness'],'mechanism_checks':mechanisms[name]})
 (ROOT/'exports/validation-report.json').write_text(json.dumps(report,indent=2)+'\n')
 print('Validated',len(models),'STEP/STL/3MF models; legacy flange envelope clear; new mechanism states checked separately.')

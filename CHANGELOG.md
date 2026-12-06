@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0 (prototype)
+- DR-005 unilateral top-facing label flange; unchanged DR-003 single-side mechanism.
+- Configurable projection, side, thickness and length; validate added material and preserved base.
+- Blank label surface; installed clearance and physical fit unverified.
+
 ## 0.4.0 (prototype)
 - DR-003 and DR-005 use one exterior press lever and one passive fixed hook; two independent seating springs remain.
 - Added a single-side topology coupon. All prior studies are preserved as comparison controls.

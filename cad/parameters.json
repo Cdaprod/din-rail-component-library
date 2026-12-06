@@ -29,5 +29,9 @@
   "snap_label_length": 42,
   "snap_label_height": 8,
   "snap_coupon_soft_beam": 1.2,
-  "snap_coupon_low_engagement": 0.8
+  "snap_coupon_low_engagement": 0.8,
+  "group_flange_projection": 12,
+  "group_flange_thickness": 1.6,
+  "group_flange_length": 42,
+  "group_flange_side": 1
 }

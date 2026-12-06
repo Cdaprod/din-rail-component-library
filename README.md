@@ -4,7 +4,7 @@ Parametric DIN rail mechanical accessories, terminal-block section dividers and 
 
 ![Actual generated component geometry](previews/components.png)
 
-**V0.4.0 · mechanical fit prototype · millimetres**
+**V0.5.0 · mechanical fit prototype · millimetres**
 
 ## Start here
 
@@ -45,3 +45,6 @@ Not electrically certified, load-rated or fire-rated. Printed components are sup
 ## Licensing
 
 Hardware CERN-OHL-P-2.0; general tooling MIT; documentation CC-BY-4.0. See [LICENSE](LICENSE) and [LICENSES](LICENSES/). Hardware generator and embedded meshes remain under hardware license. Copyright 2026 Cdaprod, proposed for adoption by repository owner.
+
+## V0.5 unilateral group marker
+DR-005 adds a 12 mm one-sided top-facing label flange to the unchanged 2.4 mm DR-003 profile. The opposite face stays flush. Print on the flush face; the flange builds in subsequent layers. Mechanism mode shows the unchanged planar mounting profile, not the axial flange. Label surface is blank for adhesive or separately printed wording; integral raised lettering is not included. Verify neighboring device and removal clearance on a loose unpowered rail.
