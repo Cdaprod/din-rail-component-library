@@ -3,6 +3,8 @@ on: [push, pull_request]
 jobs:
   validate:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -20,3 +22,13 @@ jobs:
             previews/
             index.html
           if-no-files-found: error
+      - name: Commit regenerated preview and geometry (one-time feature branch repair)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/feat/compliant-rail-partitions'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add exports/ previews/ index.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Regenerate validated V0.2.0 geometry and offline viewer"
+            git push origin HEAD:refs/heads/feat/compliant-rail-partitions
+          fi
