@@ -121,4 +121,4 @@ def model(p,q,family,**kwargs):
 def studies():
     return {**{name:(family,True,False) for name,family in COUPONS.items()},
             'DR-003-section-divider':('single_side_lever',False,False),
-            'DR-005-labeled-group-divider':('single_side_lever',False,True)}
+            'DR-005-labeled-group-divider':('single_side_lever',False,False)}

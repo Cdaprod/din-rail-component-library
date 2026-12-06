@@ -40,11 +40,61 @@
     "brep_valid": true
   },
   "DR-005-labeled-group-divider": {
-    "volume_mm3": 6825.949,
+    "volume_mm3": 6416.029,
     "bounds_mm": [
-      2.4,
+      8.3,
       58.0,
-      70.12
+      62.12
+    ],
+    "solid_count": 1,
+    "brep_valid": true
+  },
+  "DR-005-P52": {
+    "volume_mm3": 6348.829,
+    "bounds_mm": [
+      7.3,
+      58.0,
+      62.12
+    ],
+    "solid_count": 1,
+    "brep_valid": true
+  },
+  "DR-005-P62": {
+    "volume_mm3": 6416.029,
+    "bounds_mm": [
+      8.3,
+      58.0,
+      62.12
+    ],
+    "solid_count": 1,
+    "brep_valid": true
+  },
+  "DR-005-P82": {
+    "volume_mm3": 6550.429,
+    "bounds_mm": [
+      10.3,
+      58.0,
+      62.12
+    ],
+    "solid_count": 1,
+    "brep_valid": true
+  },
+  "DR-005-P102": {
+    "volume_mm3": 6684.829,
+    "bounds_mm": [
+      12.3,
+      58.0,
+      62.12
+    ],
+    "solid_count": 1,
+    "brep_valid": true
+  },
+  "DR-005-P175": {
+    "volume_mm3": 7175.389,
+    "bounds_mm": [
+      19.6,
+      58.0,
+      62.12
     ],
     "solid_count": 1,
     "brep_valid": true

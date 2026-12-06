@@ -4,6 +4,7 @@ import json, pathlib, math
 import cadquery as cq
 from compliant import compliant_profile, snap_variants
 from mechanisms import model, profiles, COUPONS
+from label_pads import pitches as group_pitches, labeled_model
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 P = json.loads((ROOT / 'cad/parameters.json').read_text())
 
@@ -13,6 +14,12 @@ def box(x0,x1,y0,y1,z0,z1):
 
 def bore_y(y0,y1,z,diameter):
     return cq.Workplane(obj=cq.Solid.makeCylinder(diameter/2,y1-y0,cq.Vector(0,y0,z),cq.Vector(0,1,0)))
+
+def group_divider(p,q,pitch=None):
+    # Every label variant uses exactly the unchanged DR-003 CAD body.
+    base=model(p,q,"single_side_lever")
+    target=p["group_terminal_pitch"] if pitch is None else pitch
+    return labeled_model(base,p,target)
 
 def shapes(p):
     w=p['rail_width']/2; c=p['fit_clearance']; x=p['foot_width']/2; h=p['foot_height']; e=p['hook_engagement']; wall=p['hook_wall']; t=p['flange_thickness_assumed']; toe=p['toe_thickness']; z0=c; z1=h+c; screw_z=z0+h/2; under=-t-c; bottom=under-toe
@@ -36,11 +43,11 @@ def shapes(p):
         solid=solid.union(box(-a-r,a+r,-b-r,b+r,deck_z-0.5,deck_z+thick))
         return solid.cut(box(-a,a,-b,b,deck_z+thick-recess,deck_z+thick+0.1))
     marker=deck(base.union(box(-s,s,-10,10,z1-0.5,z1+22)),z1+22)
-    group=model(p,q,'single_side_lever',labeled=True)
+    group=group_divider(p,q)
     a=p['label_width']/2-c; b=p['label_length']/2-c
     label=box(-a,a,-b,b,0,p['label_recess'])
     # Legacy insert remains compatible with DR-004, not the thin DR-005 tab.
-    return {'DR-001-end-bracket':base,'DR-001-clamp-jaw':jaw,'DR-003-section-divider':divider,'DR-004-label-carrier':marker,'DR-005-labeled-group-divider':group,'DR-005-label-insert':label,**snap_variants(p),**{name:model(p,q,family,coupon=True) for name,family in COUPONS.items()}}
+    return {'DR-001-end-bracket':base,'DR-001-clamp-jaw':jaw,'DR-003-section-divider':divider,'DR-004-label-carrier':marker,'DR-005-labeled-group-divider':group,**{name:group_divider(p,q,pitch) for name,pitch in group_pitches(p).items() if name!='DR-005-labeled-group-divider'},'DR-005-label-insert':label,**snap_variants(p),**{name:model(p,q,family,coupon=True) for name,family in COUPONS.items()}}
 
 def main():
     out={}

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0 (prototype)
+- Hardened pitch profile validation, unique variant names, both unilateral orientations, full STEP envelope regression and viewer mechanism selection for all six labeled outputs.
+- Corrected README model inventory to 18; added unit tests and explicit measurement-dependent clearance exclusions.
+- DR-005 unilateral top-facing label flange; unchanged DR-003 single-side mechanism.
+- Configurable projection, side, thickness and length; validate added material and preserved base.
+- Blank label surface; installed clearance and physical fit unverified.
+
 ## 0.4.0 (prototype)
 - DR-003 and DR-005 use one exterior press lever and one passive fixed hook; two independent seating springs remain.
 - Added a single-side topology coupon. All prior studies are preserved as comparison controls.
@@ -26,3 +33,5 @@
 - JSON parameter authority, CadQuery generator, STEP/STL/3MF round-trip checks and self-contained preview.
 - FreeCAD STEP import macro; not yet tested in FreeCAD.
 - Hardware measurements and bench qualification pending.
+
+- DR-005 pitch-derived flange variants: 5.2, 6.2, 8.2, 10.2 and 17.5 mm; default 6.2 mm, 0.3 mm edge clearance.
