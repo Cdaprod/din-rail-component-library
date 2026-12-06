@@ -20,8 +20,31 @@ for name, model in models.items():
     report[name]['3mf_roundtrip_valid']=True
 # Nominal flange envelope only; actual rail lip geometry must be measured.
 w=P['rail_width']/2;t=P['flange_thickness_assumed'];rail=box(-50,50,-w,w,-t,0)
-for name in ('DR-001-end-bracket','DR-001-clamp-jaw','DR-003-section-divider','DR-004-label-carrier','DR-005-labeled-group-divider'):
+for name in models:
+    if name == 'DR-005-label-insert': continue
     assert models[name].val().intersect(rail.val()).Volume()<1e-6, name
 report['nominal_flange_interference_mm3']=0
+# Check source AND exported STEP for the actual thin envelope, both undercuts,
+# open relief slot, and retention shoulder. These are static geometric checks.
+for name, model in models.items():
+    if not (name.startswith('DR-003-') or name=='DR-005-labeled-group-divider'): continue
+    width=P['partition_thickness']; c=P['fit_clearance']; under=-t-c
+    e=P['snap_coupon_low_engagement'] if name.endswith('low-engagement') else P['snap_engagement']
+    b=P['snap_coupon_soft_beam'] if name.endswith('soft') else P['snap_beam_thickness']
+    r=P['snap_root_radius']; length=P['snap_flexure_length']
+    for shape in (model.val(), cq.importers.importStep(str(ROOT/'exports/STEP'/f'{name}.step')).val()):
+        assert abs(shape.BoundingBox().xlen-width)<1e-6, name
+        for y0,y1 in ((-w,-w+e/2),(w-e/2,w)):
+            probe=box(-width/2,width/2,y0,y1,under-P['snap_tip_flat']/2,under)
+            assert abs(shape.intersect(probe.val()).Volume()-probe.val().Volume())<1e-6, name
+        slot=box(-width/2,width/2,w+c-1.5*r,w+c-.5*r,c+.1,under+length-.1)
+        assert shape.intersect(slot.val()).Volume()<1e-6, name
+    # Ideal straight rectangular cantilever, small-deflection estimate only.
+    # Actual pivot path, root stress, nonlinear behavior and FDM anisotropy unverified.
+    report[name].update({'axial_thickness_mm':width,'both_hook_shoulders_present':True,
+        'relief_slot_clear':True,'idealized_tip_travel_mm':e+c,
+        'idealized_root_strain_fraction':1.5*b*(e+c)/length**2,
+        'physical_fit_verified':False})
+
 (ROOT/'exports/validation-report.json').write_text(json.dumps(report,indent=2)+'\n')
 print('Validated',len(models),'STEP/STL/3MF models; nominal flange envelope clear.')

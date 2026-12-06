@@ -1,1 +1,45 @@
-{"version":"0.1.0","components":[{"id":"DR-001","name":"End bracket and clamp jaw","status":"prototype"},{"id":"DR-002","name":"Rated end cover reference","status":"deferred"},{"id":"DR-003","name":"Section divider","status":"prototype"},{"id":"DR-004","name":"Label carrier","status":"prototype"},{"id":"DR-005","name":"Labeled group divider and insert","status":"prototype"},{"id":"DR-006","name":"PCB adapter","status":"planned"},{"id":"DR-007","name":"Cable guide","status":"planned"},{"id":"DR-008","name":"Device adapter","status":"planned"}]}
+{
+  "version": "0.2.0",
+  "components": [
+    {
+      "id": "DR-001",
+      "name": "End bracket and clamp jaw",
+      "status": "prototype"
+    },
+    {
+      "id": "DR-002",
+      "name": "Rated end cover reference",
+      "status": "deferred"
+    },
+    {
+      "id": "DR-003",
+      "name": "Thin compliant section divider and three fit coupons",
+      "status": "prototype"
+    },
+    {
+      "id": "DR-004",
+      "name": "Label carrier",
+      "status": "prototype"
+    },
+    {
+      "id": "DR-005",
+      "name": "Thin compliant labeled group divider (legacy insert retained for DR-004)",
+      "status": "prototype"
+    },
+    {
+      "id": "DR-006",
+      "name": "PCB adapter",
+      "status": "planned"
+    },
+    {
+      "id": "DR-007",
+      "name": "Cable guide",
+      "status": "planned"
+    },
+    {
+      "id": "DR-008",
+      "name": "Device adapter",
+      "status": "planned"
+    }
+  ]
+}

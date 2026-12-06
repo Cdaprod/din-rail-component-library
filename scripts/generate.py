@@ -2,6 +2,7 @@
 """Authoritative parametric hardware geometry. Units mm; rail axis X; outward Z."""
 import json, pathlib, math
 import cadquery as cq
+from compliant import compliant_profile, snap_variants
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 P = json.loads((ROOT / 'cad/parameters.json').read_text())
 
@@ -25,22 +26,19 @@ def shapes(p):
     jaw=box(-x,x,w+c,w+c+wall+2,bottom,z1)
     jaw=jaw.union(box(-x,x,w-e,w+c+wall+2,bottom,under))
     jaw=jaw.cut(bore_y(w+c-0.1,w+c+wall+2.1,screw_z,p['screw_clearance_diameter']))
-    # Divider face lies along YZ, and is deliberately supplemental, not a rated end cover.
-    d=p['divider_depth']/2; s=p['divider_thickness']/2; top=z1+p['divider_height']
-    divider=base.union(box(-s,s,-d,d,z1-0.5,top))
-    # Two simple stiffening ribs, constrained to the foot footprint.
-    divider=divider.union(box(-s-2,s+2,-w+2,-w+7,z1-0.5,z1+10))
-    divider=divider.union(box(-s-2,s+2,w-7,w-2,z1-0.5,z1+10))
+    # Thin partitions do not inherit the clamp, screw bore, or stiffening ribs.
+    s=p['divider_thickness']/2  # legacy DR-004 carrier only
+    divider=compliant_profile(p)
     def deck(solid,deck_z):
         a=p['label_width']/2; b=p['label_length']/2; r=p['label_border']; thick=p['label_deck_thickness']; recess=p['label_recess']
         solid=solid.union(box(-a-r,a+r,-b-r,b+r,deck_z-0.5,deck_z+thick))
         return solid.cut(box(-a,a,-b,b,deck_z+thick-recess,deck_z+thick+0.1))
     marker=deck(base.union(box(-s,s,-10,10,z1-0.5,z1+22)),z1+22)
-    group=deck(divider,top)
+    group=compliant_profile(p,labeled=True)
     a=p['label_width']/2-c; b=p['label_length']/2-c
     label=box(-a,a,-b,b,0,p['label_recess'])
-    # Simple calibration coupon: identical rail fit geometry to bracket, not an electrical barrier.
-    return {'DR-001-end-bracket':base,'DR-001-clamp-jaw':jaw,'DR-003-section-divider':divider,'DR-004-label-carrier':marker,'DR-005-labeled-group-divider':group,'DR-005-label-insert':label}
+    # Legacy insert remains compatible with DR-004, not the thin DR-005 tab.
+    return {'DR-001-end-bracket':base,'DR-001-clamp-jaw':jaw,'DR-003-section-divider':divider,'DR-004-label-carrier':marker,'DR-005-labeled-group-divider':group,'DR-005-label-insert':label,**snap_variants(p)}
 
 def main():
     out={}

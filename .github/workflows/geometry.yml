@@ -12,3 +12,11 @@ jobs:
       - run: python scripts/generate.py
       - run: python scripts/validate.py
       - run: python scripts/preview.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: generated-din-rail-library
+          path: |
+            exports/
+            previews/
+            index.html
+          if-no-files-found: error

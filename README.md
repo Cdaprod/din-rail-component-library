@@ -4,22 +4,26 @@ Parametric DIN rail mechanical accessories, terminal-block section dividers and 
 
 ![Actual generated component geometry](previews/components.png)
 
-**V0.1.0 · mechanical fit prototype · millimetres**
+**V0.2.0 · mechanical fit prototype · millimetres**
 
 ## Start here
 
-Open `index.html` in a browser to inspect all six embedded models offline. Import STEP into FreeCAD for inspection or STL / 3MF into OrcaSlicer. No slicer settings are embedded in the 3MF files. The prototype assumes nominal TH35-7.5 rail with a 1 mm lip; measure before printing.
+Open `index.html` in a browser to inspect all nine embedded models offline. Import STEP into FreeCAD for inspection or STL / 3MF into OrcaSlicer. No slicer settings are embedded in the 3MF files. The prototype assumes nominal TH35-7.5 rail with a 1 mm lip; measure before printing.
 
 | ID | Component | Status |
 |---|---|---|
 | DR-001 | End bracket and separate screw-actuated jaw | CAD prototype |
 | DR-002 | Manufacturer-specific end cover reference | Deferred: exact block needed; use rated commercial cover |
-| DR-003 | Section divider, uses DR-001 jaw | CAD prototype |
+| DR-003 | 2.4 mm compliant section divider + three fit coupons | CAD prototype |
 | DR-004 | Raised label carrier, uses DR-001 jaw | CAD prototype |
-| DR-005 | Labeled group divider + removable insert, uses DR-001 jaw | CAD prototype |
+| DR-005 | 2.4 mm compliant group divider with in-plane label tab; legacy insert for DR-004 | CAD prototype |
 | DR-006 | PCB mounting adapter | Planned: Doesbot hole pattern required |
 | DR-007 | Cable guide | Planned |
 | DR-008 | Universal device adapter | Planned |
+
+## Thin partitions
+
+DR-003 and DR-005 use an independent constant-thickness YZ profile extruded along the rail axis X. The fixed hook, integral moving hook, rounded open relief slot and insertion ramp are contained within 2.4 mm. DR-001 and DR-004 retain the original screw-clamp interface. The DR-005 label tab is side-facing; the old removable insert is retained for DR-004 only. Use the viewer's YZ profile control to inspect the exact cross-section. Print the three DR-003 fit coupons before full plates; fit and fatigue are not validated. See [assembly](docs/assembly.md).
 
 ## Build from source
 
@@ -32,7 +36,7 @@ python scripts/validate.py
 python scripts/preview.py
 ```
 
-`cad/parameters.json` and `scripts/generate.py` are the single parametric hardware authority. Edit values, regenerate every export and inspect reports. FreeCAD import: execute `cad/import_library.FCMacro` from the GUI and select this folder; this creates one FCStd document with a parameter spreadsheet and arranged STEP solids. Spreadsheet cells in the imported document are reference-only; they do not drive the imported solids. Native parametric FreeCAD design is a future milestone.
+`cad/parameters.json`, `scripts/generate.py` and `scripts/compliant.py` are the single parametric hardware authority. Edit values, regenerate every export and inspect reports. FreeCAD import: execute `cad/import_library.FCMacro` from the GUI and select this folder; this creates one FCStd document with a parameter spreadsheet and arranged STEP solids. Spreadsheet cells in the imported document are reference-only; they do not drive the imported solids. Native parametric FreeCAD design is a future milestone.
 
 ## Safety
 

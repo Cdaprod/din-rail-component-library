@@ -4,7 +4,12 @@ Rail axis X, rail flange width along Y, cabinet-outward direction Z. Z=0 is the 
 
 1. Measure flange width, thickness, accessible underside, rail depth, block height/depth and label tape. Confirm room at the ends for fitting and screw access. Correct `cad/parameters.json` and regenerate if necessary.
 2. Print DR-001 bracket and jaw first; install only on a loose unpowered rail. Verify hook clearance, jaw travel, contact, screw engagement, resistance to sliding and pull-off, and freedom from cracking. Do not overtighten.
-3. Repeat with DR-005 and label insert. Apply tape to the label recess or removable insert; the flat insert is a slip-fit, not positively retained; use removable adhesive if desired. Label surface faces cabinet opening.
+3. Repeat the screw-clamp procedure with DR-004. Its label recess accepts the legacy DR-005-label-insert (slip-fit, not captive); use removable adhesive if desired. The deck faces the cabinet opening.
 4. Verify access to terminals, screwdrivers and wiring, and clearance to enclosure door before fitting. Retain approved industrial end brackets for equipment restraint.
 
 The nominal flange collision check is an idealized rectangular envelope, not a full rail profile or clamp force simulation. No physical testing has been performed.
+
+## Thin compliant DR-003 / DR-005
+These parts require no jaw or screw. Measure the real flange width, lip thickness, underside access and free space outside both edges. Start with baseline, soft and low-engagement coupons on a loose, unpowered rail. Engage the fixed hook first, then gently pivot the ramp toward the opposite flange. Do not force it; stop if it cracks, takes a permanent set or fails to return. Confirm both shoulders are beneath the flanges; inspect clearance and repeat installation/removal by gently deflecting the moving arm outward where accessible. Never lever against energized hardware. Record actual rail dimensions, material, coupon, insertion/removal behavior and cycle observations before printing full partitions. The coupon reproduces the lower mounting geometry; it does not establish load capacity or the installation envelope of a full-height plate. Fit is not guaranteed. Retain approved end stops and rated insulating covers. The label tab on DR-005 is in the YZ plane: apply a thin side-facing label only where it remains visible and does not obstruct neighboring blocks; it is not the old recessed deck.
+
+The reported strain is 1.5 * beam thickness * assumed tip travel / free length squared for an ideal rectangular cantilever. It is not FEA, a material allowable, or proof of insertion clearance. Static rail collision uses only the nominal flange envelope, not the full real rail, rotation sweep, or adjacent hardware.
