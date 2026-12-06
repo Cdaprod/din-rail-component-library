@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 (prototype)
+- DR-003 and DR-005 use one exterior press lever and one passive fixed hook; two independent seating springs remain.
+- Added a single-side topology coupon. All prior studies are preserved as comparison controls.
+- Sampled nominal opening, pivot, tangential slide, withdrawal and spring relaxation; external access ray checked against part only.
+- Viewer shows the single actuator, passive pivot and actual sampled release states.
+- Physical accessibility, fit, spring recovery and force qualification remain pending.
+
 ## 0.3.0 (prototype)
 - Three planar topology coupons with mirrored jaws, independent flange seating springs, rounded beam paths, release surfaces and travel-limit shoulders.
 - DR-003 and DR-005 use the opposed-lever study; legacy coupons and clamp components preserved.

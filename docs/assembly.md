@@ -14,5 +14,5 @@ The original three DR-003-fit-* control coupons require no jaw or screw. Measure
 
 The reported strain is 1.5 * beam thickness * assumed tip travel / free length squared for an ideal rectangular cantilever. It is not FEA, a material allowable, or proof of insertion clearance. Static rail collision uses only the nominal flange envelope, not the full real rail, rotation sweep, or adjacent hardware.
 
-## Current V0.3.0 DR-003 / DR-005
-The full dividers now use the opposed-lever topology; do not use the single-hook pivot procedure above. See [mechanism studies](mechanisms.md) for the prescribed dual-opening motion and loose-rail commissioning requirements. No physical insertion method has been qualified; do not force either jaw or the seating pads.
+## Current V0.4.0 DR-003 / DR-005
+The full dividers now use a single exterior release lever and fixed passive hook. See [mechanism studies](mechanisms.md) for the candidate tilt-and-slide motion. First print the single-side mechanism coupon and verify access and removal on a loose unpowered rail; do not pry the fixed hook. No physical insertion or release method has been qualified.

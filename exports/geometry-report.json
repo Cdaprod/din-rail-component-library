@@ -20,7 +20,7 @@
     "brep_valid": true
   },
   "DR-003-section-divider": {
-    "volume_mm3": 6059.48,
+    "volume_mm3": 6019.549,
     "bounds_mm": [
       2.4,
       58.0,
@@ -40,7 +40,7 @@
     "brep_valid": true
   },
   "DR-005-labeled-group-divider": {
-    "volume_mm3": 6865.88,
+    "volume_mm3": 6825.949,
     "bounds_mm": [
       2.4,
       58.0,
@@ -111,6 +111,16 @@
   },
   "DR-003-mechanism-opposed-lever": {
     "volume_mm3": 1424.12,
+    "bounds_mm": [
+      2.4,
+      58.0,
+      28.82
+    ],
+    "solid_count": 1,
+    "brep_valid": true
+  },
+  "DR-003-mechanism-single-side-lever": {
+    "volume_mm3": 1384.189,
     "bounds_mm": [
       2.4,
       58.0,
