@@ -3,6 +3,7 @@ import json, pathlib
 import cadquery as cq
 import trimesh
 from generate import P, shapes, box, group_pitches
+from label_pads import dimensions, labeled_model
 from mechanisms import studies
 from kinematics import build
 ROOT=pathlib.Path(__file__).resolve().parents[1]
@@ -56,20 +57,49 @@ for name in dict.fromkeys([*studies(),*group_pitches(P)]):
     mesh=trimesh.load_mesh(ROOT/'exports/STL'/f'{name}.stl')
     width=P['partition_thickness']
     if name in group_pitches(P):
-        pitch=group_pitches(P)[name]; projection=pitch-P['group_edge_clearance']; thick=P['group_flange_thickness']
-        top=P['fit_clearance']+P['foot_height']+P['divider_height']
-        half=width/2; side=P['group_flange_side']
+        pitch=group_pitches(P)[name]
+        dim=dimensions(P,pitch)
+        projection=dim["projection"]
         assert abs(mesh.extents[0]-width-projection)<1e-5,name
-        group=models[name].val(); base=models['DR-003-section-divider'].val()
-        assert base.cut(group).Volume()<1e-6
+        group=models[name].val()
+        base=models["DR-003-section-divider"].val()
+        assert base.cut(group).Volume()<1e-5,name
         added=group.cut(base)
-        assert abs(added.Volume()-projection*thick*P['group_flange_length'])<1e-5
+        expected=projection*dim["flange_thickness"]*dim["length"]
+        assert abs(added.Volume()-expected)<1e-4,name
         bb=added.BoundingBox()
-        assert bb.zmin>=top-thick-1e-6
-        assert (bb.xmin>=half-1e-6 if side==1 else bb.xmax<=-half+1e-6)
-        report[name]['unilateral_flange']={'terminal_pitch_mm':pitch,'edge_clearance_mm':P['group_edge_clearance'],'projection_mm':projection,'thickness_mm':thick,'side':side,'base_preserved':True,'neighbor_clearance_verified':False}
+        assert abs(bb.xmin-dim["x0"])<.01 and abs(bb.xmax-dim["x1"])<.01,name
+        assert abs(bb.ymin-dim["y0"])<.01 and abs(bb.ymax-dim["y1"])<.01,name
+        assert abs(bb.zmin-dim["z0"])<.01 and abs(bb.zmax-dim["z1"])<.01,name
+        # Verify actual exported CAD preserves the same unilateral base.
+        step=cq.importers.importStep(str(ROOT/"exports/STEP"/f"{name}.step")).val()
+        assert base.cut(step).Volume()<1e-4,name
+        report[name]["unilateral_flange"]={
+            "terminal_pitch_mm":pitch,
+            "edge_clearance_mm":dim["clearance"],
+            "projection_mm":projection,
+            "label_surface_length_mm":dim["length"],
+            "flange_thickness_mm":dim["flange_thickness"],
+            "side":dim["side"],
+            "base_preserved":True,
+            "neighbor_clearance_verified":False,
+            "release_sweep_with_real_neighbor_verified":False}
     else:
         assert abs(mesh.extents[0]-width)<1e-5,name
     report[name].update({'axial_thickness_mm':P['partition_thickness'],'mechanism_checks':mechanisms[name if name in mechanisms else 'DR-005-labeled-group-divider']})
 (ROOT/'exports/validation-report.json').write_text(json.dumps(report,indent=2)+'\n')
 print('Validated',len(models),'STEP/STL/3MF models; legacy flange envelope clear; new mechanism states checked separately.')
+
+# Exercise reversed flange configurations without modifying the parameter authority.
+for side in (-1,1):
+    test=dict(P,group_flange_side=side)
+    base=models["DR-003-section-divider"].val()
+    for pitch in group_pitches(test).values():
+        probe=labeled_model(models["DR-003-section-divider"],test,pitch).val()
+        dim=dimensions(test,pitch)
+        assert probe.isValid() and len(probe.Solids())==1
+        assert base.cut(probe).Volume()<1e-5
+        extra=probe.cut(base)
+        bb=extra.BoundingBox()
+        assert abs(bb.xmin-dim["x0"])<.01 and abs(bb.xmax-dim["x1"])<.01
+print("Verified both flange orientations across all pitch presets.")

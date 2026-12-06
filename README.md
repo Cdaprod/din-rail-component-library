@@ -8,7 +8,7 @@ Parametric DIN rail mechanical accessories, terminal-block section dividers and 
 
 ## Start here
 
-Open `index.html` in a browser to inspect all thirteen embedded models offline. Import STEP into FreeCAD for inspection or STL / 3MF into OrcaSlicer. No slicer settings are embedded in the 3MF files. The prototype assumes nominal TH35-7.5 rail with a 1 mm lip; measure before printing.
+Open `index.html` in a browser to inspect all eighteen embedded models offline. Import STEP into FreeCAD for inspection or STL / 3MF into OrcaSlicer. No slicer settings are embedded in the 3MF files. The prototype assumes nominal TH35-7.5 rail with a 1 mm lip; measure before printing.
 
 | ID | Component | Status |
 |---|---|---|
@@ -16,7 +16,7 @@ Open `index.html` in a browser to inspect all thirteen embedded models offline. 
 | DR-002 | Manufacturer-specific end cover reference | Deferred: exact block needed; use rated commercial cover |
 | DR-003 | 2.4 mm single-side release divider + four mechanism studies + three legacy coupons | CAD prototype |
 | DR-004 | Raised label carrier, uses DR-001 jaw | CAD prototype |
-| DR-005 | 2.4 mm single-side release group divider with in-plane label tab; legacy insert for DR-004 | CAD prototype |
+| DR-005 | 2.4 mm single-side release group divider with unilateral top-facing label flange; legacy insert for DR-004 | CAD prototype |
 | DR-006 | PCB mounting adapter | Planned: Doesbot hole pattern required |
 | DR-007 | Cable guide | Planned |
 | DR-008 | Universal device adapter | Planned |
@@ -50,4 +50,7 @@ Hardware CERN-OHL-P-2.0; general tooling MIT; documentation CC-BY-4.0. See [LICE
 DR-005 adds a 5.9 mm default one-sided top-facing label flange to the unchanged 2.4 mm DR-003 profile. The opposite face stays flush. Print on the flush face; the flange builds in subsequent layers. Mechanism mode shows the unchanged planar mounting profile, not the axial flange. Label surface is blank for adhesive or separately printed wording; integral raised lettering is not included. Verify neighboring device and removal clearance on a loose unpowered rail.
 
 ### Pitch-constrained group markers
-Default DR-005 targets a nominal 6.2 mm neighboring block. Variants P52, P62, P82, P102 and P175 target 5.2, 6.2, 8.2, 10.2 and 17.5 mm pitches. Projection equals pitch minus 0.3 mm edge clearance. All share the unchanged DR-003 base. These are nominal widths, not verified hardware compatibility; check vertical clearance, wire/screw access, fuse opening and removal sweep on loose unpowered rail. Label faces remain blank.
+Default DR-005 targets a nominal 6.2 mm neighboring block. Variants P52, P62, P82, P102 and P175 target 5.2, 6.2, 8.2, 10.2 and 17.5 mm pitches. Projection equals pitch minus 0.3 mm edge clearance, measured outward from the divider's +X or -X face. The 2.4 mm divider itself is not part of the projection. All share the unchanged DR-003 base. These are nominal widths, not verified hardware compatibility; check vertical clearance, wire/screw access, fuse opening and removal sweep on loose unpowered rail. Label faces remain blank.
+
+### Model validation and mobile viewer
+The label flange is a separate top-layer union with the existing single-side release body; no mounting-arm changes are permitted. Label variants share the same YZ kinematic study but display their actual pitch-dependent 3D meshes. Run `python -m unittest discover -s tests -p 'test_*.py'` plus generator, geometry validator and preview before merging changes. The nominal pitch controls horizontal alignment only; terminal housing height, screwdriver/fuse access and realistic release travel still require individual measurements. Do not treat the lip as rated electrical insulation or a means of holding the next component.

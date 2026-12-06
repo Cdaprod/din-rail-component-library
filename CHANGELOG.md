@@ -1,6 +1,8 @@
 # Changelog
 
 ## 0.5.0 (prototype)
+- Hardened pitch profile validation, unique variant names, both unilateral orientations, full STEP envelope regression and viewer mechanism selection for all six labeled outputs.
+- Corrected README model inventory to 18; added unit tests and explicit measurement-dependent clearance exclusions.
 - DR-005 unilateral top-facing label flange; unchanged DR-003 single-side mechanism.
 - Configurable projection, side, thickness and length; validate added material and preserved base.
 - Blank label surface; installed clearance and physical fit unverified.

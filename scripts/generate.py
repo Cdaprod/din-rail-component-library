@@ -4,6 +4,7 @@ import json, pathlib, math
 import cadquery as cq
 from compliant import compliant_profile, snap_variants
 from mechanisms import model, profiles, COUPONS
+from label_pads import pitches as group_pitches, labeled_model
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 P = json.loads((ROOT / 'cad/parameters.json').read_text())
 
@@ -14,24 +15,11 @@ def box(x0,x1,y0,y1,z0,z1):
 def bore_y(y0,y1,z,diameter):
     return cq.Workplane(obj=cq.Solid.makeCylinder(diameter/2,y1-y0,cq.Vector(0,y0,z),cq.Vector(0,1,0)))
 
-def group_pitches(p):
-    return {'DR-005-labeled-group-divider':p['group_terminal_pitch'],
-            **{f'DR-005-P{round(pitch*10)}':pitch for pitch in p['group_terminal_pitches']}}
-
 def group_divider(p,q,pitch=None):
-    # Preserve the entire DR-003 mechanism; add material only at the rigid top.
-    base=model(p,q,'single_side_lever')
-    half=p['partition_thickness']/2
-    pitch=p['group_terminal_pitch'] if pitch is None else pitch
-    clearance=p['group_edge_clearance']
-    assert 0<clearance<pitch
-    projection=pitch-clearance; thick=p['group_flange_thickness']
-    length=p['group_flange_length']; side=p['group_flange_side']
-    top=p['fit_clearance']+p['foot_height']+p['divider_height']
-    assert side in (-1,1) and projection>0 and 0<thick<top-q['roof_z']
-    assert 0<length<=p['divider_depth']
-    x0,x1=(-half,half+projection) if side==1 else (-half-projection,half)
-    return base.union(box(x0,x1,-length/2,length/2,top-thick,top))
+    # Every label variant uses exactly the unchanged DR-003 CAD body.
+    base=model(p,q,"single_side_lever")
+    target=p["group_terminal_pitch"] if pitch is None else pitch
+    return labeled_model(base,p,target)
 
 def shapes(p):
     w=p['rail_width']/2; c=p['fit_clearance']; x=p['foot_width']/2; h=p['foot_height']; e=p['hook_engagement']; wall=p['hook_wall']; t=p['flange_thickness_assumed']; toe=p['toe_thickness']; z0=c; z1=h+c; screw_z=z0+h/2; under=-t-c; bottom=under-toe

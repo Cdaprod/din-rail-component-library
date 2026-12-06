@@ -2,6 +2,7 @@
 import json,pathlib
 from generate import P
 from kinematics import build
+from label_pads import pitches
 import numpy as np
 import trimesh
 import matplotlib
@@ -22,4 +23,8 @@ for ax,p in zip(axes.flat,paths):
     ax.add_collection(PolyCollection(tri[order][:,:,[0,2]],facecolors=colors[order],edgecolors='none'));ax.autoscale();ax.set_aspect('equal');ax.axis('off');ax.set_title(p.stem.replace('-',' ',1).replace('-',' '),color='white',fontsize=10)
 fig.suptitle('DIN RAIL COMPONENT LIBRARY / V0.5.0',color='white',fontweight='bold',fontsize=16);fig.tight_layout(pad=2);fig.savefig(ROOT/'previews/components.png',dpi=160,facecolor=fig.get_facecolor());plt.close(fig)
 _,states=build(P)
+# Each pitch variant shares the exact DR-003 mounting profile, but has a different
+# visible axial label flange in the 3D mesh.
+for name in pitches(P):
+    states[name]=states['DR-005-labeled-group-divider']
 template=(ROOT/'scripts/viewer.template.html').read_text();(ROOT/'index.html').write_text(template.replace('/*__MESH_DATA__*/{}',json.dumps(models,separators=(',',':'))).replace('/*__STATE_DATA__*/{}',json.dumps(states,separators=(',',':'))))
