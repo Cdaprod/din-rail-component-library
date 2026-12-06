@@ -33,12 +33,15 @@ for name, model in models.items():
     b=P['snap_coupon_soft_beam'] if name.endswith('soft') else P['snap_beam_thickness']
     r=P['snap_root_radius']; length=P['snap_flexure_length']
     for shape in (model.val(), cq.importers.importStep(str(ROOT/'exports/STEP'/f'{name}.step')).val()):
-        assert abs(shape.BoundingBox().xlen-width)<1e-6, name
+        # OCC may enlarge tessellated bounds by mesh deflection.
+        assert abs(shape.BoundingBox().xlen-width)<0.01, name
         for y0,y1 in ((-w,-w+e/2),(w-e/2,w)):
             probe=box(-width/2,width/2,y0,y1,under-P['snap_tip_flat']/2,under)
             assert abs(shape.intersect(probe.val()).Volume()-probe.val().Volume())<1e-6, name
         slot=box(-width/2,width/2,w+c-1.5*r,w+c-.5*r,c+.1,under+length-.1)
         assert shape.intersect(slot.val()).Volume()<1e-6, name
+    mesh=trimesh.load_mesh(ROOT/'exports/STL'/f'{name}.stl')
+    assert abs(mesh.extents[0]-width)<1e-5, name
     # Ideal straight rectangular cantilever, small-deflection estimate only.
     # Actual pivot path, root stress, nonlinear behavior and FDM anisotropy unverified.
     report[name].update({'axial_thickness_mm':width,'both_hook_shoulders_present':True,
