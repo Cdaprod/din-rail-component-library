@@ -17,14 +17,24 @@
     "step_valid": true,
     "stl_watertight": true,
     "stl_winding_consistent": true,
-    "relative_volume_error": 6.876200803465282e-07,
+    "relative_volume_error": 2.521066405126343e-08,
     "3mf_roundtrip_valid": true,
     "axial_thickness_mm": 2.4,
-    "both_hook_shoulders_present": true,
-    "relief_slot_clear": true,
-    "idealized_tip_travel_mm": 1.3,
-    "idealized_root_strain_fraction": 0.007800000000000001,
-    "physical_fit_verified": false
+    "mechanism_checks": {
+      "family": "opposed_lever",
+      "free_preload_overlap_mm2": 1.0799999999999994,
+      "prescribed_pad_travel_mm": 0.3,
+      "seated_collision_mm2": 0,
+      "both_hooks_engaged": true,
+      "seating_pad_contact": true,
+      "sampled_opening_states": 21,
+      "sampled_withdrawal_states": 41,
+      "jaw_stop_clearance_at_release_mm": 0.11999999999999922,
+      "seat_stop_clearance_at_seating_mm": 0.3505502625093984,
+      "physical_fit_verified": false,
+      "force_equilibrium_verified": false,
+      "fatigue_verified": false
+    }
   },
   "DR-004-label-carrier": {
     "step_valid": true,
@@ -37,14 +47,24 @@
     "step_valid": true,
     "stl_watertight": true,
     "stl_winding_consistent": true,
-    "relative_volume_error": 6.709663271356255e-07,
+    "relative_volume_error": 8.292141370590097e-08,
     "3mf_roundtrip_valid": true,
     "axial_thickness_mm": 2.4,
-    "both_hook_shoulders_present": true,
-    "relief_slot_clear": true,
-    "idealized_tip_travel_mm": 1.3,
-    "idealized_root_strain_fraction": 0.007800000000000001,
-    "physical_fit_verified": false
+    "mechanism_checks": {
+      "family": "opposed_lever",
+      "free_preload_overlap_mm2": 1.0799999999999994,
+      "prescribed_pad_travel_mm": 0.3,
+      "seated_collision_mm2": 0,
+      "both_hooks_engaged": true,
+      "seating_pad_contact": true,
+      "sampled_opening_states": 21,
+      "sampled_withdrawal_states": 41,
+      "jaw_stop_clearance_at_release_mm": 0.11999999999999922,
+      "seat_stop_clearance_at_seating_mm": 0.3505502625093984,
+      "physical_fit_verified": false,
+      "force_equilibrium_verified": false,
+      "fatigue_verified": false
+    }
   },
   "DR-005-label-insert": {
     "step_valid": true,
@@ -91,6 +111,75 @@
     "idealized_tip_travel_mm": 1.1,
     "idealized_root_strain_fraction": 0.006600000000000002,
     "physical_fit_verified": false
+  },
+  "DR-003-mechanism-dual-cantilever": {
+    "step_valid": true,
+    "stl_watertight": true,
+    "stl_winding_consistent": true,
+    "relative_volume_error": 6.252820248714128e-08,
+    "3mf_roundtrip_valid": true,
+    "axial_thickness_mm": 2.4,
+    "mechanism_checks": {
+      "family": "dual_cantilever",
+      "free_preload_overlap_mm2": 1.0799999999999994,
+      "prescribed_pad_travel_mm": 0.3,
+      "seated_collision_mm2": 0,
+      "both_hooks_engaged": true,
+      "seating_pad_contact": true,
+      "sampled_opening_states": 21,
+      "sampled_withdrawal_states": 41,
+      "jaw_stop_clearance_at_release_mm": 0.27116858169761604,
+      "seat_stop_clearance_at_seating_mm": 0.3505502625093984,
+      "physical_fit_verified": false,
+      "force_equilibrium_verified": false,
+      "fatigue_verified": false
+    }
+  },
+  "DR-003-mechanism-folded-flexure": {
+    "step_valid": true,
+    "stl_watertight": true,
+    "stl_winding_consistent": true,
+    "relative_volume_error": 1.3509998052523911e-07,
+    "3mf_roundtrip_valid": true,
+    "axial_thickness_mm": 2.4,
+    "mechanism_checks": {
+      "family": "folded_flexure",
+      "free_preload_overlap_mm2": 1.0799999999999994,
+      "prescribed_pad_travel_mm": 0.3,
+      "seated_collision_mm2": 0,
+      "both_hooks_engaged": true,
+      "seating_pad_contact": true,
+      "sampled_opening_states": 21,
+      "sampled_withdrawal_states": 41,
+      "jaw_stop_clearance_at_release_mm": 0.049999999999999926,
+      "seat_stop_clearance_at_seating_mm": 0.3505502625093984,
+      "physical_fit_verified": false,
+      "force_equilibrium_verified": false,
+      "fatigue_verified": false
+    }
+  },
+  "DR-003-mechanism-opposed-lever": {
+    "step_valid": true,
+    "stl_watertight": true,
+    "stl_winding_consistent": true,
+    "relative_volume_error": 5.250406713115766e-08,
+    "3mf_roundtrip_valid": true,
+    "axial_thickness_mm": 2.4,
+    "mechanism_checks": {
+      "family": "opposed_lever",
+      "free_preload_overlap_mm2": 1.0799999999999994,
+      "prescribed_pad_travel_mm": 0.3,
+      "seated_collision_mm2": 0,
+      "both_hooks_engaged": true,
+      "seating_pad_contact": true,
+      "sampled_opening_states": 21,
+      "sampled_withdrawal_states": 41,
+      "jaw_stop_clearance_at_release_mm": 0.11999999999999922,
+      "seat_stop_clearance_at_seating_mm": 0.3505502625093984,
+      "physical_fit_verified": false,
+      "force_equilibrium_verified": false,
+      "fatigue_verified": false
+    }
   },
   "nominal_flange_interference_mm3": 0
 }
