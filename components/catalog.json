@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0",
+  "version": "0.3.0",
   "components": [
     {
       "id": "DR-001",
@@ -13,7 +13,7 @@
     },
     {
       "id": "DR-003",
-      "name": "Thin compliant section divider and three fit coupons",
+      "name": "Opposed-lever section divider, three topology studies, three legacy fit coupons",
       "status": "prototype"
     },
     {
@@ -23,7 +23,7 @@
     },
     {
       "id": "DR-005",
-      "name": "Thin compliant labeled group divider (legacy insert retained for DR-004)",
+      "name": "Opposed-lever labeled group divider",
       "status": "prototype"
     },
     {

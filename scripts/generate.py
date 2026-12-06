@@ -3,6 +3,7 @@
 import json, pathlib, math
 import cadquery as cq
 from compliant import compliant_profile, snap_variants
+from mechanisms import model, profiles, COUPONS
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 P = json.loads((ROOT / 'cad/parameters.json').read_text())
 
@@ -28,17 +29,18 @@ def shapes(p):
     jaw=jaw.cut(bore_y(w+c-0.1,w+c+wall+2.1,screw_z,p['screw_clearance_diameter']))
     # Thin partitions do not inherit the clamp, screw bore, or stiffening ribs.
     s=p['divider_thickness']/2  # legacy DR-004 carrier only
-    divider=compliant_profile(p)
+    q=profiles()
+    divider=model(p,q,'opposed_lever')
     def deck(solid,deck_z):
         a=p['label_width']/2; b=p['label_length']/2; r=p['label_border']; thick=p['label_deck_thickness']; recess=p['label_recess']
         solid=solid.union(box(-a-r,a+r,-b-r,b+r,deck_z-0.5,deck_z+thick))
         return solid.cut(box(-a,a,-b,b,deck_z+thick-recess,deck_z+thick+0.1))
     marker=deck(base.union(box(-s,s,-10,10,z1-0.5,z1+22)),z1+22)
-    group=compliant_profile(p,labeled=True)
+    group=model(p,q,'opposed_lever',labeled=True)
     a=p['label_width']/2-c; b=p['label_length']/2-c
     label=box(-a,a,-b,b,0,p['label_recess'])
     # Legacy insert remains compatible with DR-004, not the thin DR-005 tab.
-    return {'DR-001-end-bracket':base,'DR-001-clamp-jaw':jaw,'DR-003-section-divider':divider,'DR-004-label-carrier':marker,'DR-005-labeled-group-divider':group,'DR-005-label-insert':label,**snap_variants(p)}
+    return {'DR-001-end-bracket':base,'DR-001-clamp-jaw':jaw,'DR-003-section-divider':divider,'DR-004-label-carrier':marker,'DR-005-labeled-group-divider':group,'DR-005-label-insert':label,**snap_variants(p),**{name:model(p,q,family,coupon=True) for name,family in COUPONS.items()}}
 
 def main():
     out={}

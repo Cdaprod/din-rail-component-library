@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 (prototype)
+- Three planar topology coupons with mirrored jaws, independent flange seating springs, rounded beam paths, release surfaces and travel-limit shoulders.
+- DR-003 and DR-005 use the opposed-lever study; legacy coupons and clamp components preserved.
+- Nominal top-hat rail, prescribed opening and withdrawal sweeps, pad contact and interference checks.
+- Offline viewer: actual generated state polygons with separate spring/rail colors, full-width mobile selector.
+- Not a force equilibrium, FEA, fatigue or physical fit result.
+
 ## 0.2.0 (prototype)
 - DR-003 and DR-005 now use a monolithic 2.4 mm YZ rail profile with two retention shoulders, a ramp and rounded compliant relief slot; previous 12 mm / 16 mm axial envelopes no longer apply.
 - Three fit coupons; static exported STEP thickness, shoulder and slot checks; idealized strain estimates only.

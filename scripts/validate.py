@@ -3,6 +3,8 @@ import json, pathlib
 import cadquery as cq
 import trimesh
 from generate import P, shapes, box
+from mechanisms import studies
+from kinematics import build
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 models=shapes(P)
 report={}
@@ -21,13 +23,13 @@ for name, model in models.items():
 # Nominal flange envelope only; actual rail lip geometry must be measured.
 w=P['rail_width']/2;t=P['flange_thickness_assumed'];rail=box(-50,50,-w,w,-t,0)
 for name in models:
-    if name == 'DR-005-label-insert': continue
+    if name == 'DR-005-label-insert' or name in studies(): continue
     assert models[name].val().intersect(rail.val()).Volume()<1e-6, name
 report['nominal_flange_interference_mm3']=0
 # Check source AND exported STEP for the actual thin envelope, both undercuts,
 # open relief slot, and retention shoulder. These are static geometric checks.
 for name, model in models.items():
-    if not (name.startswith('DR-003-') or name=='DR-005-labeled-group-divider'): continue
+    if not name.startswith('DR-003-fit-'): continue
     width=P['partition_thickness']; c=P['fit_clearance']; under=-t-c
     e=P['snap_coupon_low_engagement'] if name.endswith('low-engagement') else P['snap_engagement']
     b=P['snap_coupon_soft_beam'] if name.endswith('soft') else P['snap_beam_thickness']
@@ -49,5 +51,10 @@ for name, model in models.items():
         'idealized_root_strain_fraction':1.5*b*(e+c)/length**2,
         'physical_fit_verified':False})
 
+mechanisms,_=build(P)
+for name in studies():
+    mesh=trimesh.load_mesh(ROOT/'exports/STL'/f'{name}.stl')
+    assert abs(mesh.extents[0]-P['partition_thickness'])<1e-5,name
+    report[name].update({'axial_thickness_mm':P['partition_thickness'],'mechanism_checks':mechanisms[name]})
 (ROOT/'exports/validation-report.json').write_text(json.dumps(report,indent=2)+'\n')
-print('Validated',len(models),'STEP/STL/3MF models; nominal flange envelope clear.')
+print('Validated',len(models),'STEP/STL/3MF models; legacy flange envelope clear; new mechanism states checked separately.')
