@@ -58,8 +58,15 @@
     "step_valid": true,
     "stl_watertight": true,
     "stl_winding_consistent": true,
-    "relative_volume_error": 8.329656267905371e-08,
+    "relative_volume_error": 9.274190810699976e-08,
     "3mf_roundtrip_valid": true,
+    "unilateral_flange": {
+      "projection_mm": 12,
+      "thickness_mm": 1.6,
+      "side": 1,
+      "base_preserved": true,
+      "neighbor_clearance_verified": false
+    },
     "axial_thickness_mm": 2.4,
     "mechanism_checks": {
       "family": "single_side_lever",
