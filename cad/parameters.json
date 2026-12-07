@@ -41,5 +41,24 @@
     8.2,
     10.2,
     17.5
-  ]
+  ],
+  "marker_pitch": 6.2,
+  "marker_pitches": [
+    5.2,
+    6.2,
+    8.2
+  ],
+  "marker_edge_clearance": 0.3,
+  "marker_length": 10,
+  "marker_plate_thickness": 0.8,
+  "marker_clip_spacing": 5,
+  "marker_clip_depth": 2.5,
+  "marker_leg_thickness": 0.8,
+  "marker_root_thickness": 1.1,
+  "marker_clip_width": 3.2,
+  "marker_barb_height": 0.35,
+  "marker_ramp_length": 1,
+  "marker_text_size": 2.2,
+  "marker_text_depth": 0.25,
+  "marker_text": ""
 }

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0 (prototype)
+- Add DR-009 dual-leg device identification markers at nominal 5.2, 6.2 and 8.2 mm pitches.
+- Parameterize face, leg spacing, insertion depth, roots, ramps, barbs and optional engraving; validate gap, envelope and two shoulders in source and STEP.
+- Provisional interface, no physical fit, retention, fatigue or electrical rating claims. Existing DR identifiers unchanged.
+
 ## 0.5.0 (prototype)
 - Hardened pitch profile validation, unique variant names, both unilateral orientations, full STEP envelope regression and viewer mechanism selection for all six labeled outputs.
 - Corrected README model inventory to 18; added unit tests and explicit measurement-dependent clearance exclusions.

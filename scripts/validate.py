@@ -5,6 +5,7 @@ import trimesh
 from generate import P, shapes, box, group_pitches
 from label_pads import dimensions, labeled_model
 from mechanisms import studies
+from marker_tags import variants as marker_variants, dimensions as marker_dimensions
 from kinematics import build
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 models=shapes(P)
@@ -21,10 +22,29 @@ for name, model in models.items():
     path=d/f'{name}.3mf';mesh.export(path)
     m=trimesh.load(path,force='mesh');assert m.is_watertight and abs(m.volume-mesh.volume)/mesh.volume<.01,name
     report[name]['3mf_roundtrip_valid']=True
+# DR-009 mounts to a device, not to a DIN rail.
+for name,pitch in marker_variants(P).items():
+    d=marker_dimensions(P,pitch)
+    for s in (models[name].val(),cq.importers.importStep(str(ROOT/'exports/STEP'/f'{name}.step')).val()):
+        bb=s.BoundingBox()
+        assert abs(bb.xlen-d['width'])<.01 and abs(bb.ylen-d['length'])<.01,name
+        assert abs(bb.zmin+d['clip_depth'])<.01 and abs(bb.zmax-d['plate_thickness'])<.01,name
+        gap=box(-d['clip_width']/2,d['clip_width']/2,-d['gap']/2+.01,d['gap']/2-.01,-d['clip_depth'],-.01)
+        assert s.intersect(gap.val()).Volume()<1e-6,name
+        # Verify retention barbs on both sides below their shoulders.
+        c=d['clip_spacing']/2+d['leg_thickness']/2
+        z=-d['clip_depth']+d['ramp_length']
+        for sign in (-1,1):
+            y=sign*(c+d['barb_height']*.4)
+            probe=box(-d['clip_width']/4,d['clip_width']/4,y-.02,y+.02,z-.08,z-.04)
+            assert abs(s.intersect(probe.val()).Volume()-probe.val().Volume())<1e-6,name
+    report[name]['device_marker']={'nominal_pitch_mm':pitch,'face_width_mm':d['width'],
+        'clip_center_spacing_mm':d['clip_spacing'],'barb_span_mm':d['barb_span'],
+        'relief_gap_clear':True,'opposed_barbs_present':True,'physical_fit_verified':False}
 # Nominal flange envelope only; actual rail lip geometry must be measured.
 w=P['rail_width']/2;t=P['flange_thickness_assumed'];rail=box(-50,50,-w,w,-t,0)
 for name in models:
-    if name == 'DR-005-label-insert' or name in studies() or name in group_pitches(P): continue
+    if name in marker_variants(P) or name == 'DR-005-label-insert' or name in studies() or name in group_pitches(P): continue
     assert models[name].val().intersect(rail.val()).Volume()<1e-6, name
 report['nominal_flange_interference_mm3']=0
 # Check source AND exported STEP for the actual thin envelope, both undercuts,

@@ -331,6 +331,54 @@
     "relative_volume_error": 1.0936608807195684e-08,
     "3mf_roundtrip_valid": true
   },
+  "DR-009-P52": {
+    "step_valid": true,
+    "stl_watertight": true,
+    "stl_winding_consistent": true,
+    "relative_volume_error": 7.51912348069204e-08,
+    "3mf_roundtrip_valid": true,
+    "device_marker": {
+      "nominal_pitch_mm": 5.2,
+      "face_width_mm": 4.9,
+      "clip_center_spacing_mm": 5.0,
+      "barb_span_mm": 6.5,
+      "relief_gap_clear": true,
+      "opposed_barbs_present": true,
+      "physical_fit_verified": false
+    }
+  },
+  "DR-009-P62": {
+    "step_valid": true,
+    "stl_watertight": true,
+    "stl_winding_consistent": true,
+    "relative_volume_error": 6.733932887583441e-08,
+    "3mf_roundtrip_valid": true,
+    "device_marker": {
+      "nominal_pitch_mm": 6.2,
+      "face_width_mm": 5.9,
+      "clip_center_spacing_mm": 5.0,
+      "barb_span_mm": 6.5,
+      "relief_gap_clear": true,
+      "opposed_barbs_present": true,
+      "physical_fit_verified": false
+    }
+  },
+  "DR-009-P82": {
+    "step_valid": true,
+    "stl_watertight": true,
+    "stl_winding_consistent": true,
+    "relative_volume_error": 5.6503206074226674e-08,
+    "3mf_roundtrip_valid": true,
+    "device_marker": {
+      "nominal_pitch_mm": 8.2,
+      "face_width_mm": 7.8999999999999995,
+      "clip_center_spacing_mm": 5.0,
+      "barb_span_mm": 6.5,
+      "relief_gap_clear": true,
+      "opposed_barbs_present": true,
+      "physical_fit_verified": false
+    }
+  },
   "DR-003-fit-baseline": {
     "step_valid": true,
     "stl_watertight": true,
