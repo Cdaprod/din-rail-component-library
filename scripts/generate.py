@@ -5,6 +5,7 @@ import cadquery as cq
 from compliant import compliant_profile, snap_variants
 from mechanisms import model, profiles, COUPONS
 from label_pads import pitches as group_pitches, labeled_model
+from marker_tags import marker_models
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 P = json.loads((ROOT / 'cad/parameters.json').read_text())
 
@@ -47,7 +48,7 @@ def shapes(p):
     a=p['label_width']/2-c; b=p['label_length']/2-c
     label=box(-a,a,-b,b,0,p['label_recess'])
     # Legacy insert remains compatible with DR-004, not the thin DR-005 tab.
-    return {'DR-001-end-bracket':base,'DR-001-clamp-jaw':jaw,'DR-003-section-divider':divider,'DR-004-label-carrier':marker,'DR-005-labeled-group-divider':group,**{name:group_divider(p,q,pitch) for name,pitch in group_pitches(p).items() if name!='DR-005-labeled-group-divider'},'DR-005-label-insert':label,**snap_variants(p),**{name:model(p,q,family,coupon=True) for name,family in COUPONS.items()}}
+    return {'DR-001-end-bracket':base,'DR-001-clamp-jaw':jaw,'DR-003-section-divider':divider,'DR-004-label-carrier':marker,'DR-005-labeled-group-divider':group,**{name:group_divider(p,q,pitch) for name,pitch in group_pitches(p).items() if name!='DR-005-labeled-group-divider'},'DR-005-label-insert':label,**marker_models(p),**snap_variants(p),**{name:model(p,q,family,coupon=True) for name,family in COUPONS.items()}}
 
 def main():
     out={}

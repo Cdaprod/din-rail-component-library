@@ -4,11 +4,11 @@ Parametric DIN rail mechanical accessories, terminal-block section dividers and 
 
 ![Actual generated component geometry](previews/components.png)
 
-**V0.5.0 · mechanical fit prototype · millimetres**
+**V0.6.0 · mechanical fit prototype · millimetres**
 
 ## Start here
 
-Open `index.html` in a browser to inspect all eighteen embedded models offline. Import STEP into FreeCAD for inspection or STL / 3MF into OrcaSlicer. No slicer settings are embedded in the 3MF files. The prototype assumes nominal TH35-7.5 rail with a 1 mm lip; measure before printing.
+Open `index.html` in a browser to inspect all twenty-one embedded models offline. Import STEP into FreeCAD for inspection or STL / 3MF into OrcaSlicer. No slicer settings are embedded in the 3MF files. The prototype assumes nominal TH35-7.5 rail with a 1 mm lip; measure before printing.
 
 | ID | Component | Status |
 |---|---|---|
@@ -20,6 +20,7 @@ Open `index.html` in a browser to inspect all eighteen embedded models offline. 
 | DR-006 | PCB mounting adapter | Planned: Doesbot hole pattern required |
 | DR-007 | Cable guide | Planned |
 | DR-008 | Universal device adapter | Planned |
+| DR-009 | Dual-leg snap-in device identification markers, P52/P62/P82 | CAD prototype; fit unverified |
 
 ## Thin partitions
 
@@ -36,7 +37,7 @@ python scripts/validate.py
 python scripts/preview.py
 ```
 
-`cad/parameters.json`, `scripts/generate.py` and `scripts/compliant.py`, `scripts/mechanisms.py` and `cad/profiles/mechanisms.json` are the single parametric hardware authority. Edit values, regenerate every export and inspect reports. FreeCAD import: execute `cad/import_library.FCMacro` from the GUI and select this folder; this creates one FCStd document with a parameter spreadsheet and arranged STEP solids. Spreadsheet cells in the imported document are reference-only; they do not drive the imported solids. Native parametric FreeCAD design is a future milestone.
+`cad/parameters.json`, `scripts/generate.py` and `scripts/compliant.py`, `scripts/mechanisms.py` and `cad/profiles/mechanisms.json`, plus `scripts/marker_tags.py` are the single parametric hardware authority. Edit values, regenerate every export and inspect reports. FreeCAD import: execute `cad/import_library.FCMacro` from the GUI and select this folder; this creates one FCStd document with a parameter spreadsheet and arranged STEP solids. Spreadsheet cells in the imported document are reference-only; they do not drive the imported solids. Native parametric FreeCAD design is a future milestone.
 
 ## Safety
 
@@ -54,3 +55,6 @@ Default DR-005 targets a nominal 6.2 mm neighboring block. Variants P52, P62, P8
 
 ### Model validation and mobile viewer
 The label flange is a separate top-layer union with the existing single-side release body; no mounting-arm changes are permitted. Label variants share the same YZ kinematic study but display their actual pitch-dependent 3D meshes. Run `python -m unittest discover -s tests -p 'test_*.py'` plus generator, geometry validator and preview before merging changes. The nominal pitch controls horizontal alignment only; terminal housing height, screwdriver/fuse access and realistic release travel still require individual measurements. Do not treat the lip as rated electrical insulation or a means of holding the next component.
+
+## V0.6 device-mounted markers
+DR-009 is a separate family of small replacement label tags, with two opposed ramped retaining legs and a central compliance gap. See [DR-009 dimensions and fit protocol](docs/snap-in-markers.md). All published presets are blank, provisional models; pitch is not a claim of brand compatibility.
