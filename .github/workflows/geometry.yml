@@ -3,8 +3,6 @@ on: [push, pull_request]
 jobs:
   validate:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -15,16 +13,6 @@ jobs:
       - run: python scripts/generate.py
       - run: python scripts/validate.py
       - run: python scripts/preview.py
-      - name: Commit regenerated library for DR-009 feature branch only
-        if: github.event_name == 'push' && github.ref == 'refs/heads/feature/dr-009-snap-in-markers'
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add exports/ previews/ index.html
-          if ! git diff --cached --quiet; then
-            git commit -m 'Regenerate validated V0.6.0 library exports and viewer'
-            git push origin HEAD:refs/heads/feature/dr-009-snap-in-markers
-          fi
       - uses: actions/upload-artifact@v4
         with:
           name: generated-din-rail-library
