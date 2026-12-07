@@ -30,3 +30,5 @@ Edit the marker_* values in cad/parameters.json and regenerate with the normal b
 3. Check seating, access and gentle removal on the loose device. Reject cracking, whitening, permanent deformation or interference. Static digital geometry does not establish insertion force, endurance or retention. Do not install unqualified printed parts as insulation, safety markings or electrical barriers; use manufacturer-rated markers in the energized cabinet.
 
 STEP/STL/3MF and the offline viewer are generated artifacts. FreeCAD imports STEP reference solids; the JSON/CadQuery source is the parametric authority.
+
+The nominal 6.2 mm pitch is the first fit-test candidate, not an identification of the relay in the reference photo.
