@@ -109,6 +109,36 @@
     "solid_count": 1,
     "brep_valid": true
   },
+  "DR-009-P52": {
+    "volume_mm3": 53.427,
+    "bounds_mm": [
+      4.9,
+      10.0,
+      3.3
+    ],
+    "solid_count": 1,
+    "brep_valid": true
+  },
+  "DR-009-P62": {
+    "volume_mm3": 61.427,
+    "bounds_mm": [
+      5.9,
+      10.0,
+      3.3
+    ],
+    "solid_count": 1,
+    "brep_valid": true
+  },
+  "DR-009-P82": {
+    "volume_mm3": 77.427,
+    "bounds_mm": [
+      7.9,
+      10.0,
+      3.3
+    ],
+    "solid_count": 1,
+    "brep_valid": true
+  },
   "DR-003-fit-baseline": {
     "volume_mm3": 2590.01,
     "bounds_mm": [
