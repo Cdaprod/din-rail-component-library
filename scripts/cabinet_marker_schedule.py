@@ -44,6 +44,7 @@ def short_text(component_id: str, site: str, family: str) -> str:
         }
         # The component ID remains visible in the complete manifest.
         # Prefer compact local IDs when the component name is already 4 chars.
+        # Reused glyphs are not unique across blocks. Keep full_id as authority.
         value = site_codes[site] if len(component_id) >= 4 else component_id + site_codes[site]
     else:
         raise ValueError("Unknown marker profile")
