@@ -46,13 +46,13 @@ class MarkerScheduleTests(unittest.TestCase):
         self.assertEqual([r["site"] for r in order["rows"]], ["input", "output", "top"])
         self.assertEqual(order["unclassified_terminal_like_components"], ["F05"])
         self.assertIsNone(order["rows"][2]["terminal_id"])
-        self.assertEqual(order["rows"][2]["text"], "F01")
+        self.assertEqual(order["rows"][2]["text"], "F01")\n        self.assertEqual(order["rows"][0]["text"], "F01I")\n        self.assertEqual(order["rows"][0]["full_terminal_ref"], "F01:IN")
 
     def test_known_double_level(self):
         project = fixture()
         project["components"] = [project["components"][1]]
         order = resolve(project)
-        self.assertEqual(order["marker_count"], 4)
+        self.assertEqual(order["marker_count"], 4)\n        self.assertTrue(all(len(r["text"]) <= 4 for r in order["rows"]))
         self.assertEqual([r["terminal_id"] for r in order["rows"]],
                          ["U.in", "L.in", "U.out", "L.out"])
 
