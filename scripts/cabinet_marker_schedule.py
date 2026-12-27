@@ -122,6 +122,7 @@ def resolve(project: dict, *, include_planned: bool = False) -> dict:
         "unclassified_terminal_like_components": sorted(unclassified),
         "rows": rows,
         "warnings": [
+            "One-character A/B/C/D markings are reused on multiple double-level blocks and require nearby component identification; not safe as standalone unique labels.",
             "Per-component family bindings are provisional until actual manufacturer SKU is verified.",
             "Compact physical legends are provisional; inspect the full terminal reference in the manifest and confirm installed legibility.",
             "Snap-fit, side-down print orientation, breakaway bridges and CAD dimensions remain unqualified.",
