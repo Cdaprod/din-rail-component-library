@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "manufacturing": {
+    "model": "ZBF6-0808710",
+    "max_stack": 5,
+    "gap_mm": 0.4,
+    "support_strategy": "integrated",
+    "print_orientation": "side-standing",
+    "face_cant_degrees": 0
+  },
+  "labels": [
+    {
+      "component": "F01",
+      "terminal": "1",
+      "label": "F01",
+      "model": "ZBF6-0808710",
+      "orientation": "top",
+      "stack": "FUSES",
+      "position": 1
+    },
+    {
+      "component": "F02",
+      "terminal": "1",
+      "label": "F02",
+      "model": "ZBF6-0808710",
+      "orientation": "top",
+      "stack": "FUSES",
+      "position": 2
+    },
+    {
+      "component": "SIG1",
+      "terminal": "1",
+      "label": "SIG1",
+      "model": "ZBF6-0808710",
+      "orientation": "top",
+      "stack": "SIGNALS",
+      "position": 1
+    },
+    {
+      "component": "SIG2",
+      "terminal": "1",
+      "label": "SIG2",
+      "model": "ZBF6-0808710",
+      "orientation": "top",
+      "stack": "SIGNALS",
+      "position": 2
+    }
+  ]
+}
