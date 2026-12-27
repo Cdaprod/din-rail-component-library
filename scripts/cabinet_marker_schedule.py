@@ -28,6 +28,30 @@ SITE_TERMINALS = {
 }
 
 
+def short_text(component_id: str, site: str, family: str) -> str:
+    """Create bounded physical legends; full identifiers remain in the manifest.
+
+    These are identification proposals, not electrical potential labels.
+    Keep <=4 glyphs on tiny marker faces; actual font/fit is validated in CAD.
+    """
+    if family == "phoenix-pt4-hesi":
+        suffix = {"input": "I", "output": "O", "top": ""}[site]
+        value = component_id + suffix
+    elif family == "sipun-double-level":
+        site_codes = {
+            "upper_in": "A", "lower_in": "B",
+            "upper_out": "C", "lower_out": "D",
+        }
+        # The component ID remains visible in the complete manifest.
+        # Prefer compact local IDs when the component name is already 4 chars.
+        value = site_codes[site] if len(component_id) >= 4 else component_id + site_codes[site]
+    else:
+        raise ValueError("Unknown marker profile")
+    if not 1 <= len(value) <= 4:
+        raise ValueError(f"Physical legend must contain 1-4 glyphs: {value!r}")
+    return value
+
+
 def resolve(project: dict, *, include_planned: bool = False) -> dict:
     """Create marker inventory from explicit terminal IDs; never rewrite project.
 
@@ -73,13 +97,15 @@ def resolve(project: dict, *, include_planned: bool = False) -> dict:
                 raise ValueError(f"{cid}: missing terminal {terminal}")
             # Component IDs and terminal IDs are sourced, not invented labels
             # for potentials, wire colors, or electrical as-built claims.
-            caption = cid if terminal is None else f"{cid}:{terminal}"
+            caption = short_text(cid, site, family)
+            full_id = cid if terminal is None else f"{cid}:{terminal}"
             rows.append({
                 "component_id": cid,
                 "family": family,
                 "site": site,
                 "terminal_id": terminal,
                 "text": caption,
+                "full_terminal_ref": full_id,
                 "text_status": "proposal",
                 "component_status": state,
                 "geometry_status": "awaiting_measured_receiver_profile",
@@ -97,7 +123,7 @@ def resolve(project: dict, *, include_planned: bool = False) -> dict:
         "rows": rows,
         "warnings": [
             "Per-component family bindings are provisional until actual manufacturer SKU is verified.",
-            "All proposed marker text requires owner confirmation; terminal IDs are not verified electrical nets.",
+            "Compact physical legends are provisional; inspect the full terminal reference in the manifest and confirm installed legibility.",
             "Snap-fit, side-down print orientation, breakaway bridges and CAD dimensions remain unqualified.",
             "Unclassified terminals and fuse blocks are excluded rather than silently assigned.",
         ],
