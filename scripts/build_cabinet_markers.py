@@ -24,7 +24,7 @@ def main(argv=None):
     a.out.mkdir(parents=True, exist_ok=True)
     (a.out/"marker-manifest.json").write_text(json.dumps(schedule, indent=2, ensure_ascii=False)+"\n")
     with (a.out/"marker-schedule.csv").open("w", newline="", encoding="utf-8") as file:
-        fields = ["component_id", "family", "site", "terminal_id", "text",
+        fields = ["component_id", "family", "site", "terminal_id", "text", "full_terminal_ref",
                   "text_status", "component_status", "geometry_status", "print_status"]
         writer = csv.DictWriter(file, fieldnames=fields)
         writer.writeheader()
