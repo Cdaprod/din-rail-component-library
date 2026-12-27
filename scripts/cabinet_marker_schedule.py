@@ -20,6 +20,10 @@ SITE_TERMINALS = {
         "upper_in": "U.in", "lower_in": "L.in",
         "upper_out": "U.out", "lower_out": "L.out",
     },
+    "sipun-signal-double-level": {
+        "upper_in": "SIG.in", "lower_in": "0V.in",
+        "upper_out": "SIG.out", "lower_out": "0V.out",
+    },
     "phoenix-pt4-hesi": {"input": "IN", "output": "OUT", "top": None},
 }
 
@@ -63,7 +67,8 @@ def resolve(project: dict, *, include_planned: bool = False) -> dict:
         if len(pins) != len(set(pins)):
             raise ValueError(f"{cid}: duplicate terminal IDs")
         for site in PROFILE_SITES[family]:
-            terminal = SITE_TERMINALS[family][site]
+            terminal_map = SITE_TERMINALS["sipun-signal-double-level"] if cid.startswith("SIG") and family == "sipun-double-level" else SITE_TERMINALS[family]
+            terminal = terminal_map[site]
             if terminal is not None and terminal not in pins:
                 raise ValueError(f"{cid}: missing terminal {terminal}")
             # Component IDs and terminal IDs are sourced, not invented labels
