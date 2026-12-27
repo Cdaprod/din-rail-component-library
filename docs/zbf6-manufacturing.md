@@ -6,34 +6,34 @@ This family is separate from the existing DR-009 generic dual-leg markers. The 5
 baseline is an owner-supplied STEP exported from Onshape using ISO 10303 AP242.
 It is stored **losslessly** in
 [scripts/ZBF6-0808710-original.step.gz.b64](../scripts/ZBF6-0808710-original.step.gz.b64).
-Decode with \`base64 -d | gzip -d\` (macOS uses \`base64 -D\`); the generator
+Decode with `base64 -d | gzip -d` (macOS uses `base64 -D`); the generator
 automatically decodes it temporarily and imports it through OpenCASCADE.
-SHA-256 of the uncompressed original: \`de2773881edc9d538ff788221ad7da9e83d1b86910e5cb6904268090c58abfb4\`.
+SHA-256 of the uncompressed original: `de2773881edc9d538ff788221ad7da9e83d1b86910e5cb6904268090c58abfb4`.
 The original source file is 5.00 × 6.40 × 1.60 mm; the configured 5.20 mm
 body width is created by extending the extrusion axis, **never** by scaling
 snap-leg geometry. Its manufacturer compatibility is unverified.
 
 ## Usage
 
-Install this repository's pinned Python dependencies from \`requirements.txt\`.
+Install this repository's pinned Python dependencies from `requirements.txt`.
 Generate all labels from a Cabinet Studio manufacturing JSON:
 
-\`\`\`sh
+```sh
 python scripts/zbf6_labels.py generate \
   --input examples/zbf6-labels.json \
   --output exports/zbf6-cabinet-labels
-\`\`\`
+```
 
 Or use an explicitly selected CSV manifest with the required columns:
-\`component,terminal,label,model,orientation,stack,position\`.
+`component,terminal,label,model,orientation,stack,position`.
 
-\`\`\`sh
+```sh
 python scripts/zbf6_labels.py generate \
   --input /path/to/cabinet-labels.csv --output /tmp/labels \
   --support integrated --max-stack 5 --gap 0.40 --plate-spacing 8
-\`\`\`
+```
 
-JSON uses \`schema_version: 1\`, \`labels: [...]\`, and \`manufacturing: {...}\`.
+JSON uses `schema_version: 1`, `labels: [...]`, and `manufacturing: {...}`.
 The machine-readable JSON carries dimensions and optional face-cant settings.
 CSV carries label records only, so CLI/default geometry settings apply.
 
@@ -49,8 +49,8 @@ CSV carries label records only, so CLI/default geometry settings apply.
 | plate_spacing_mm | 8 | spacing between independently printable stacks |
 | plate_columns | 4 | virtual layout columns |
 
-A stack is grouped by \`stack\` and ordered by contiguous 1-based \`position\`.
-The generator splits groups at \`max_stack\`, preserving sequence.
+A stack is grouped by `stack` and ordered by contiguous 1-based `position`.
+The generator splits groups at `max_stack`, preserving sequence.
 Integrated support creates seven 0.38 mm center contacts and four 0.28 mm
 leg-side micro-contacts at **each** 0.40 mm interface. Each contact overlaps
 adjacent solids by 0.02 mm to yield one solid per connected stack. Slicer/none
@@ -60,10 +60,10 @@ settings.
 
 Outputs in the requested directory:
 
-- \`cabinet-labels.step\`: named STEP assembly, no physical build plate;
-- \`cabinet-labels.stl\`: printable mesh, same side-standing orientation;
-- \`manufacturing-report.json\`: source digest, dimensions, counts and BREP checks;
-- \`build-plate.svg\`: exact ordering and text inventory, not a rendered toolpath.
+- `cabinet-labels.step`: named STEP assembly, no physical build plate;
+- `cabinet-labels.stl`: printable mesh, same side-standing orientation;
+- `manufacturing-report.json`: source digest, dimensions, counts and BREP checks;
+- `build-plate.svg`: exact ordering and text inventory, not a rendered toolpath.
 
 ## Integration and authority
 
