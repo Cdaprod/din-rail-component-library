@@ -35,9 +35,10 @@ def pack(order: dict, profiles: dict, *, bed_x: float, bed_y: float, gap: float 
             raise ValueError(f"{family}: invalid footprint")
         # Leave bed boundaries and inter-strip space; actual frangible bridge
         # placement requires a separately validated geometry generator.
-        ncol = math.floor((bed_x + gap) / (w + gap))
-        nrow = math.floor((bed_y + gap) / (h + gap))
-        if ncol < 1 or nrow < 1:
+        if w > bed_x:
+            raise ValueError(f"{family}: rotated footprint exceeds bed X")
+        ncol = math.floor((bed_y + gap) / (h + gap))
+        if ncol < 1:
             raise ValueError(f"{family}: no marker fits supplied print bed")
         remaining = grouped[family]
         for idx in range(0, len(remaining), ncol):
@@ -48,11 +49,11 @@ def pack(order: dict, profiles: dict, *, bed_x: float, bed_y: float, gap: float 
                 "print_orientation": "side_down",
                 "labels": [
                     {"component_id": r["component_id"], "site": r["site"],
-                     "text": r["text"], "x_mm": round(j*(w+gap), 4), "y_mm": 0.0}
+                     "text": r["text"], "x_mm": 0.0, "y_mm": round(j*(h+gap), 4)}
                     for j, r in enumerate(block)
                 ],
                 "geometry_status": "placement_only_bridges_not_generated",
-                "bounds_mm": [round(len(block)*w+(len(block)-1)*gap, 4), h],
+                "bounds_mm": [w, round(len(block)*h+(len(block)-1)*gap, 4)],
             })
     return {
         "format": "marker-strip-layout/v1",
