@@ -4,3 +4,15 @@ Use 12 mm tape as a provisional fit in the DR-004 13 x 42 mm recessed deck. DR-0
 
 ## Individual device markers (DR-009)
 Use the [snap-in marker family](snap-in-markers.md) for removable device-level identification, distinct from rail-mounted group markers. Example short IDs: X, Y, Z, K1, QF1, 24V. Verify the holder interface and use rated commercial markers for final electrical installations.
+
+
+## Owner-supplied ZBF6 stack labels
+
+The [ZBF6-0808710 manufacturing generator](zbf6-manufacturing.md) is a
+separate geometry family from DR-009. It preserves the user-supplied original
+STEP snap-leg profile (losslessly archived with SHA-256), adds embossing,
+optional top/bottom cant, and distributed body **and both leg** breakaway
+bridges for side-standing printing. It accepts CSV/JSON manifests from
+[Cabinet Studio](https://github.com/Cdaprod/project-CNC-machine/blob/feature/cabinet-studio-zbf6-label-export/cabinet-studio/docs/LABEL-MANUFACTURING.md),
+then exports one named STEP assembly, an STL, build-plate SVG and
+manufacturing report. Geometry is experimental, not physically fit-verified.
