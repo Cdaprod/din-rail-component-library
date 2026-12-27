@@ -32,9 +32,11 @@ class MarkerScheduleTests(unittest.TestCase):
     def test_order_is_deterministic_and_source_untouched(self):
         project = fixture()
         before = copy.deepcopy(project)
-        with self.assertRaisesRegex(ValueError, "missing terminal"):
-            resolve(project)
+        a = resolve(project)
+        b = resolve(project)
+        self.assertEqual(a, b)
         self.assertEqual(project, before)
+        self.assertEqual(a["marker_count"], 11)
 
     def test_fuse_top_site_and_unknown_family(self):
         project = fixture()
@@ -54,11 +56,12 @@ class MarkerScheduleTests(unittest.TestCase):
         self.assertEqual([r["terminal_id"] for r in order["rows"]],
                          ["U.in", "L.in", "U.out", "L.out"])
 
-    def test_no_implicit_sig_mapping(self):
+    def test_sig_pin_aliases_match_physical_sites(self):
         project = fixture()
         project["components"] = [project["components"][2]]
-        with self.assertRaisesRegex(ValueError, "missing terminal"):
-            resolve(project)
+        rows = resolve(project)["rows"]
+        self.assertEqual([r["terminal_id"] for r in rows],
+                         ["SIG.in", "0V.in", "SIG.out", "0V.out"])
 
     def test_unqualified_geometry_blocked(self):
         project = fixture()
