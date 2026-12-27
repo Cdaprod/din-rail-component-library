@@ -1,0 +1,272 @@
+# SPDX-License-Identifier: CERN-OHL-P-2.0
+"""CadQuery/OpenCASCADE ZBF6 label manufacturing, mm; owner-supplied STEP authority."""
+from __future__ import annotations
+
+import argparse
+import base64
+import csv
+import gzip
+import hashlib
+import json
+import math
+import tempfile
+from collections import defaultdict
+from pathlib import Path
+from xml.etree import ElementTree as ET
+
+import cadquery as cq
+
+DEFAULTS = {
+    "model": "ZBF6-0808710", "body_width_mm": 5.20, "gap_mm": 0.40,
+    "max_stack": 5, "plate_spacing_mm": 8.0, "plate_columns": 4,
+    "support_strategy": "integrated", "face_cant_degrees": 0.0,
+    "print_orientation": "side-standing", "text_height_mm": 2.2,
+    "text_relief_mm": 0.18,
+}
+FIELDS = ("component", "terminal", "label", "model", "orientation", "stack", "position")
+
+
+def read_manifest(path):
+    """Strict CSV or versioned JSON manifest; never infer physical wiring."""
+    path = Path(path)
+    if path.suffix.lower() == ".csv":
+        with path.open(encoding="utf-8-sig", newline="") as handle:
+            reader = csv.DictReader(handle)
+            if not reader.fieldnames or any(k not in reader.fieldnames for k in FIELDS):
+                raise ValueError("Missing CSV columns: " + ", ".join(FIELDS))
+            data = {"schema_version": 1, "labels": list(reader)}
+    elif path.suffix.lower() == ".json":
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if isinstance(data, list):
+            data = {"schema_version": 1, "labels": data}
+    else:
+        raise ValueError("Expected .csv or .json")
+    if data.get("schema_version") != 1 or not isinstance(data.get("labels"), list):
+        raise ValueError("Expected schema_version 1 and labels array")
+    opts = {**DEFAULTS, **data.get("manufacturing", {})}
+    for key in ("body_width_mm", "gap_mm", "plate_spacing_mm",
+                "face_cant_degrees", "text_height_mm", "text_relief_mm"):
+        opts[key] = float(opts[key])
+        if not math.isfinite(opts[key]):
+            raise ValueError(key + " must be finite")
+    for key in ("max_stack", "plate_columns"):
+        opts[key] = int(opts[key])
+    if not (5.0 <= opts["body_width_mm"] <= 6.0 and .2 <= opts["gap_mm"] <= 1.5
+            and opts["plate_spacing_mm"] >= 2 and 1 <= opts["max_stack"] <= 100
+            and opts["plate_columns"] >= 1 and 0 <= opts["face_cant_degrees"] <= 10
+            and .5 <= opts["text_height_mm"] <= 3 and .1 <= opts["text_relief_mm"] <= .5):
+        raise ValueError("Manufacturing parameters outside supported envelope")
+    if opts["print_orientation"] != "side-standing":
+        raise ValueError("Only side-standing is supported")
+    if opts["support_strategy"] not in ("integrated", "slicer", "none"):
+        raise ValueError("Unknown support strategy")
+    seen = set()
+    rows = []
+    for row in data["labels"]:
+        if not isinstance(row, dict) or any(k not in row for k in FIELDS):
+            raise ValueError("Incomplete label record")
+        r = {k: str(row[k]).strip() for k in FIELDS}
+        if not all(r.values()) or r["model"] != opts["model"]:
+            raise ValueError("Missing label value or unknown model")
+        if r["orientation"] not in ("top", "bottom"):
+            raise ValueError("Unknown label orientation")
+        r["position"] = int(r["position"])
+        key = (r["stack"], r["position"])
+        if r["position"] < 1 or key in seen:
+            raise ValueError("Duplicate/invalid stack position: " + str(key))
+        if len(r["label"]) > 8:
+            raise ValueError("Physical label must be <=8 characters: " + r["label"])
+        seen.add(key)
+        rows.append(r)
+    data["labels"] = rows
+    data["manufacturing"] = opts
+    return data
+
+
+def source_bytes(path):
+    path = Path(path)
+    if path.name.endswith(".step.gz.b64"):
+        return gzip.decompress(base64.b64decode(path.read_text().strip(), validate=True))
+    return path.read_bytes()
+
+
+def source_profile(path, body_width):
+    """Preserve imported snap-leg profile; extend only the original extrusion axis."""
+    if Path(path).name.endswith(".step.gz.b64"):
+        with tempfile.NamedTemporaryFile(suffix=".step") as handle:
+            handle.write(source_bytes(path))
+            handle.flush()
+            shape = cq.importers.importStep(handle.name).val()
+    else:
+        shape = cq.importers.importStep(str(path)).val()
+    if len(shape.Solids()) != 1:
+        raise ValueError("Expected one source solid")
+    shape = shape.rotate((0, 0, 0), (0, 1, 0), -90)
+    b = shape.BoundingBox()
+    shape = shape.translate((-b.xmin, -b.ymin, -b.zmin))
+    b = shape.BoundingBox()
+    if abs(b.zlen - 5.0) > .01 or abs(b.ylen - 6.4) > .02 or abs(b.xlen - 1.6) > .02:
+        raise ValueError("Source differs from owner-verified 5.0 x 6.4 x 1.6 mm solid")
+    if body_width > b.zlen:
+        top = max((f for f in shape.Faces() if f.normalAt().z > .999),
+                  key=lambda f: f.Area())
+        extension = cq.Solid.extrudeLinear(top.outerWire(), top.innerWires(),
+                                            cq.Vector(0, 0, body_width - b.zlen))
+        shape = shape.fuse(extension).clean()
+    if not shape.isValid() or len(shape.Solids()) != 1:
+        raise ValueError("Source BREP is invalid")
+    return shape
+
+
+def label_solid(source, label, orientation, cfg):
+    """Emboss short text onto central face; optional wedge avoids the outer snap legs."""
+    shape = source
+    height = cfg["body_width_mm"]
+    angle = cfg["face_cant_degrees"]
+    normal = (-1., 0., 0.)
+    surface_x = 0.
+    if angle:
+        depth = math.tan(math.radians(angle)) * height
+        low, high = ((.18, .18 + depth) if orientation == "top"
+                     else (.18 + depth, .18))
+        wedge = (cq.Workplane("XZ", origin=(0, 5.65, 0))
+                 .polyline([(0, 0), (-low, 0), (-high, height), (0, height)])
+                 .close().extrude(4.9).val())
+        shape = shape.fuse(wedge).clean()
+        surface_x = -(low + high) / 2
+        gradient = (high - low) / height
+        norm = math.sqrt(1 + gradient ** 2)
+        normal = (-1 / norm, 0., -gradient / norm)
+    if label:
+        plane = cq.Plane(origin=(surface_x + .045, 3.2, height / 2),
+                         xDir=(0, 1, 0), normal=normal)
+        for ratio in (1., .9, .8, .7, .6, .5, .4):
+            font = cq.Workplane(plane).text(
+                label, cfg["text_height_mm"] * ratio,
+                cfg["text_relief_mm"] + .045, font="Liberation Sans",
+                kind="bold", combine=False)
+            letters = font.solids().vals()
+            if not letters:
+                continue
+            b = cq.Compound.makeCompound(letters).BoundingBox()
+            if b.ymin >= .75 and b.ymax <= 5.65 and b.zmin >= .25 and b.zmax <= height - .25:
+                shape = shape.fuse(*letters).clean()
+                break
+        else:
+            raise ValueError("Text does not fit ZBF6 face: " + label)
+    if not shape.isValid() or len(shape.Solids()) != 1:
+        raise ValueError("Disconnected text or canted face: " + label)
+    return shape
+
+
+def groups(data):
+    by_name = defaultdict(list)
+    for label in data["labels"]:
+        by_name[label["stack"]].append(label)
+    cfg = data["manufacturing"]
+    limit = cfg["max_stack"] if cfg["support_strategy"] == "integrated" else 1
+    result = []
+    for name in sorted(by_name):
+        rows = sorted(by_name[name], key=lambda r: r["position"])
+        for i, row in enumerate(rows, 1):
+            if row["position"] != i:
+                raise ValueError("Noncontiguous positions in " + name)
+        for start in range(0, len(rows), limit):
+            result.append((f"{name}-{start // limit + 1:02d}", rows[start:start + limit]))
+    return result
+
+
+def stack_geometry(rows, source, cfg):
+    width, gap = cfg["body_width_mm"], cfg["gap_mm"]
+    pitch = width + gap
+    labels = [label_solid(source, r["label"], r["orientation"], cfg)
+              .translate((0, 0, i * pitch)) for i, r in enumerate(rows)]
+    if cfg["support_strategy"] != "integrated":
+        return cq.Compound.makeCompound(labels)
+    bridges = []
+    for index in range(len(labels) - 1):
+        z = width + index * pitch
+        contacts = [(.30, y, .38, .38) for y in (1., 1.7, 2.4, 3.1, 3.8, 4.5, 5.2)]
+        contacts += [(x, y, .28, .28) for x, y in
+                     ((.95, .43), (1.35, .61), (.95, 5.97), (1.35, 5.79))]
+        for x, y, w, l in contacts:
+            bridges.append(cq.Solid.makeBox(
+                w, l, gap + .04, cq.Vector(x - w / 2, y - l / 2, z - .02)))
+    result = labels[0].fuse(*(labels[1:] + bridges)).clean()
+    if not result.isValid() or len(result.Solids()) != 1:
+        raise ValueError("Integrated bridge BREP invalid/disconnected")
+    return result
+
+
+def generate(data, source_step, output):
+    """No physical build plate; only XY-placed manufacturing solids."""
+    output = Path(output)
+    output.mkdir(parents=True, exist_ok=True)
+    cfg = data["manufacturing"]
+    source = source_profile(source_step, cfg["body_width_mm"])
+    assembly = cq.Assembly(name="Cabinet_ZBF6_labels")
+    objs, report_stacks = [], []
+    for index, (name, rows) in enumerate(groups(data)):
+        obj = stack_geometry(rows, source, cfg)
+        box = obj.BoundingBox()
+        col, row = index % cfg["plate_columns"], index // cfg["plate_columns"]
+        x = col * (max(6., box.xlen) + cfg["plate_spacing_mm"])
+        y = row * (7. + cfg["plate_spacing_mm"])
+        obj = obj.translate((x - box.xmin, y - box.ymin, -box.zmin))
+        assembly.add(obj, name=name)
+        objs.append(obj)
+        report_stacks.append({"name": name, "labels": rows, "x_mm": x,
+                              "y_mm": y, "height_mm": obj.BoundingBox().zlen,
+                              "solid_count": len(obj.Solids())})
+    if not objs:
+        raise ValueError("Empty manifest")
+    step, stl = output / "cabinet-labels.step", output / "cabinet-labels.stl"
+    assembly.export(str(step))
+    cq.exporters.export(cq.Compound.makeCompound(objs), str(stl))
+    result = cq.importers.importStep(str(step)).solids().vals()
+    if not result or not all(obj.isValid() for obj in result):
+        raise ValueError("STEP round-trip invalid")
+    report = {
+        "schema_version": 1, "source_sha256": hashlib.sha256(source_bytes(source_step)).hexdigest(),
+        "label_count": len(data["labels"]), "stack_count": len(report_stacks),
+        "step_solid_count": len(result), "geometry_valid": True,
+        "fit_verified": False, "slicer_verified": False, "printed_verified": False,
+        "manufacturing": cfg, "stacks": report_stacks
+    }
+    (output / "manufacturing-report.json").write_text(json.dumps(report, indent=2) + "\n")
+    svg = ET.Element("svg", xmlns="http://www.w3.org/2000/svg", width="800",
+                     height=str(max(120, 28 * len(report_stacks) + 30)),
+                     viewBox=f"0 0 800 {max(120, 28 * len(report_stacks) + 30)}")
+    for i, stack in enumerate(report_stacks):
+        node = ET.SubElement(svg, "text", x="16", y=str(30 + 28 * i),
+                             fill="#222", style="font:16px monospace")
+        node.text = stack["name"] + ": " + " | ".join(r["label"] for r in stack["labels"])
+    ET.ElementTree(svg).write(output / "build-plate.svg", encoding="unicode",
+                              xml_declaration=True)
+    return report
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Generate ZBF6 STEP/STL from CSV or JSON")
+    parser.add_argument("command", choices=("generate",))
+    parser.add_argument("--input", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True, help="Output directory")
+    parser.add_argument("--source-step", type=Path,
+                        default=Path(__file__).with_name("ZBF6-0808710-original.step.gz.b64"))
+    parser.add_argument("--max-stack", type=int)
+    parser.add_argument("--gap", type=float)
+    parser.add_argument("--plate-spacing", type=float)
+    parser.add_argument("--support", choices=("integrated", "slicer", "none"))
+    args = parser.parse_args(argv)
+    manifest = read_manifest(args.input)
+    overrides = {"max_stack": args.max_stack, "gap_mm": args.gap,
+                 "plate_spacing_mm": args.plate_spacing, "support_strategy": args.support}
+    manifest["manufacturing"].update({k: v for k, v in overrides.items() if v is not None})
+    report = generate(manifest, args.source_step, args.output)
+    print(json.dumps({"output": str(args.output), "label_count": report["label_count"],
+                      "stacks": report["stack_count"], "geometry_valid": True}))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
