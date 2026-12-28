@@ -65,3 +65,15 @@ The label flange is a separate top-layer union with the existing single-side rel
 
 ## V0.6 device-mounted markers
 DR-009 is a separate family of small replacement label tags, with two opposed ramped retaining legs and a central compliance gap. See [DR-009 dimensions and fit protocol](docs/snap-in-markers.md). All published presets are blank, provisional models; pitch is not a claim of brand compatibility.
+
+## CNC cabinet label plates
+
+With the CNC repository checked out at the desired Proposed revision alongside this library, install the pinned requirements and run:
+
+```sh
+python scripts/build_cnc_labels.py --output exports/cnc-label-plates
+```
+
+Use `--cnc /path/to/project-CNC-machine` for another checkout. Use a new output directory for each generation. The default generates component identifiers only; explicitly add `--include-ac-candidates` for a separate unapproved AC candidate plate. The workflow records input hashes and both repository revisions, and limits stacks to two labels. It does not fetch or switch branches, slice or print. Review physical fit and toolpaths before use.
+
+See [manufacturing details](docs/cnc-6040-proposed-zbf6-plates.md).
