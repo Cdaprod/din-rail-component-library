@@ -1,0 +1,38 @@
+# CNC-6040 proposed ZBF6 plate sets (2026-12-28)
+
+**Source authority:** [CNC Cabinet Studio PR #9](https://github.com/Cdaprod/project-CNC-machine/pull/9), proposed project `cabinet-studio/projects/cnc-6040.json` at head `64f4a08b69b9a26e2159b42d4d1de06ce6e2460e`. Rail 1 candidates come from `cabinet-studio/manufacturing/rail1-ac-label-candidates.csv`.
+
+Two deliberately separate proposed batches:
+
+| Batch | Physical label count | Breakaway stacks | Source |
+|---|---:|---:|---|
+| Proposed component identities | 32 | 18 | F01–F07, SIG1–SIG8, TB01–TB06, KR01–KR03, TBAC-L1–L3, TBAC-R1–R5 |
+| **UNAPPROVED** Rail 1 conductor candidates | 12 | 6 | AC candidate CSV; physical slot unresolved |
+
+No assembly contains more than **two labels vertically**. The side-standing design preserves the existing owner-supplied ZBF6 snap-leg STEP, 5.20 mm body, 0.40 mm separation, existing integrated breakaway bridges, 8 mm XY stack spacing and 4-column virtual plate arrangement. Labels contain **eight or fewer characters**.
+
+The script `scripts/cnc_proposed_labels.py` re-derives manifests from an updated locally checked-out Cabinet Studio project and its AC candidate CSV. Generate the resulting manifest pairs in a local checkout:
+
+```sh
+python scripts/cnc_proposed_labels.py \
+  --project ../project-CNC-machine/cabinet-studio/projects/cnc-6040.json \
+  --candidates-csv ../project-CNC-machine/cabinet-studio/manufacturing/rail1-ac-label-candidates.csv \
+  --output /tmp/cnc-label-manifests
+python scripts/zbf6_labels.py generate \
+  --input /tmp/cnc-label-manifests/cnc-6040-proposed-component-labels-2high.json \
+  --output /tmp/cnc-zbf6-components
+python scripts/zbf6_labels.py generate \
+  --input /tmp/cnc-label-manifests/cnc-6040-proposed-ac-candidates-UNAPPROVED-2high.json \
+  --output /tmp/cnc-zbf6-ac-candidates
+```
+
+CadQuery/OpenCASCADE is required according to the library's requirements. These commands generate the named STEP assembly, printable STL and manufacturing report for each batch. **No physical plate solid** is included in the STEP/STL; printable objects are independently placed at Z=0.
+
+Important exclusions:
+- Studio physical terminal landing and printed label face top/bottom orientation are **unverified**. The manifest uses `UNMAPPED` and a provisional `top` orientation.
+- Actual ZBF6 clip compatibility and text legibility are unverified.
+- The 12 Rail 1 AC candidate texts are **not approved physical wiring labels**; do not install them until the appropriate terminal assignment and electrical review are complete.
+- Do not infer wire connectivity or energization permission from generated text.
+- OrcaSlicer toolpaths and the 0.4 mm separation micro-bridges must be inspected. Physical printing and fit require separate approval.
+
+The source Onshape STEP digest remains `de2773881edc9d538ff788221ad7da9e83d1b86910e5cb6904268090c58abfb4`, matching the existing library source archive.
