@@ -61,3 +61,21 @@ Source library revision `f8dfd22`; Cabinet Studio source
   confirmed source registration and linked G-code without a printer command.
 - Upper/0° is provisional. Physical holder fit and reading direction remain
   unverified. No physical print was initiated.
+
+## Broad-face-down candidate
+
+This supersedes the side-standing candidate for manufacturing review. Source
+`0c322a7`, Cabinet Studio `64f4a08`. The engraved canted face is placed
+against the bed; snap legs face upward. Each of the 32 exported shells has
+23.14–25.36 mm² of planar bed contact. No geometry was mirrored or stacked.
+
+- Package: `exports/CNC-ZBF6-Broad-Face-Down-0c322a7-PROVISIONAL.zip`
+- ZIP SHA-256: `4b14a5048132680d84ebdb1006b8e4733300d08a1413adbc4c8de1a3ef1d6f50`
+- STL SHA-256: `e8a4f848ea973577e50f88040609b3e82ce655316994c1b34a00a360d40b11ab`
+- G-code SHA-256: `9e3393339caa3fe18c7b3ebf8d19566dddf13a5ac627ed41daa52353ee791b8f`
+- OrcaSlicer Precision Bridges V4, 0.08 mm Arachne, supports off. Estimated
+  1h 27m 29s and 2.09 g PLA. No floating-region warning in the gateway slice.
+- Live Print Bay readback confirmed the linked source and G-code in
+  `archived_review_required` state. Upper-holder fit and reading direction
+  remain provisional. Inspect lettering on the bed-facing first layers before
+  printing; no printer command was sent.
