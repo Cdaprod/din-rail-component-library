@@ -69,6 +69,8 @@ def main() -> None:
     p.add_argument("--output", type=Path, required=True,
                    help="New output directory, with a matching ZIP produced alongside it")
     p.add_argument("--include-ac-candidates", action="store_true")
+    p.add_argument("--orientation-map", type=Path, required=True,
+                   help="Verified canonical-ID holder direction and text rotation JSON")
     args = p.parse_args()
     target = args.output.resolve()
     if target.exists() or target.with_suffix(".zip").exists():
@@ -77,6 +79,7 @@ def main() -> None:
            "--cnc", str(args.cnc), "--output", str(target)]
     if args.include_ac_candidates:
         cmd.append("--include-ac-candidates")
+    cmd.extend(["--orientation-map", str(args.orientation_map)])
     subprocess.run(cmd, check=True)
     batches = [("components", "cnc-6040-proposed-component-labels-single.json")]
     if args.include_ac_candidates:
