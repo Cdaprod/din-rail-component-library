@@ -1,0 +1,311 @@
+{
+  "schema_version": 1,
+  "manufacturing": {
+    "model": "ZBF6-0808710",
+    "body_width_mm": 5.2,
+    "gap_mm": 0.4,
+    "max_stack": 1,
+    "plate_spacing_mm": 8,
+    "plate_columns": 4,
+    "support_strategy": "none",
+    "face_cant_degrees": 20,
+    "print_orientation": "side-standing",
+    "text_height_mm": 2.2,
+    "text_relief_mm": 0.18,
+    "text_mode": "engraved",
+    "text_depth_mm": 0.4
+  },
+  "labels": [
+    {
+      "component": "F01",
+      "terminal": "UNMAPPED",
+      "label": "F01",
+      "model": "ZBF6-0808710",
+      "orientation": "unresolved",
+      "stack": "FUSES",
+      "position": 1
+    },
+    {
+      "component": "F02",
+      "terminal": "UNMAPPED",
+      "label": "F02",
+      "model": "ZBF6-0808710",
+      "orientation": "unresolved",
+      "stack": "FUSES",
+      "position": 2
+    },
+    {
+      "component": "F03",
+      "terminal": "UNMAPPED",
+      "label": "F03",
+      "model": "ZBF6-0808710",
+      "orientation": "unresolved",
+      "stack": "FUSES",
+      "position": 3
+    },
+    {
+      "component": "F04",
+      "terminal": "UNMAPPED",
+      "label": "F04",
+      "model": "ZBF6-0808710",
+      "orientation": "unresolved",
+      "stack": "FUSES",
+      "position": 4
+    },
+    {
+      "component": "F05",
+      "terminal": "UNMAPPED",
+      "label": "F05",
+      "model": "ZBF6-0808710",
+      "orientation": "unresolved",
+      "stack": "FUSES",
+      "position": 5
+    },
+    {
+      "component": "F06",
+      "terminal": "UNMAPPED",
+      "label": "F06",
+      "model": "ZBF6-0808710",
+      "orientation": "unresolved",
+      "stack": "FUSES",
+      "position": 6
+    },
+    {
+      "component": "F07",
+      "terminal": "UNMAPPED",
+      "label": "F07",
+      "model": "ZBF6-0808710",
+      "orientation": "unresolved",
+      "stack": "FUSES",
+      "position": 7
+    },
+    {
+      "component": "SIG1",
+      "terminal": "UNMAPPED",
+      "label": "SIG1",
+      "model": "ZBF6-0808710",
+      "orientation": "unresolved",
+      "stack": "SIGNALS",
+      "position": 1
+    },
+    {
+      "component": "SIG2",
+      "terminal": "UNMAPPED",
+      "label": "SIG2",
+      "model": "ZBF6-0808710",
+      "orientation": "unresolved",
+      "stack": "SIGNALS",
+      "position": 2
+    },
+    {
+      "component": "SIG3",
+      "terminal": "UNMAPPED",
+      "label": "SIG3",
+      "model": "ZBF6-0808710",
+      "orientation": "unresolved",
+      "stack": "SIGNALS",
+      "position": 3
+    },
+    {
+      "component": "SIG4",
+      "terminal": "UNMAPPED",
+      "label": "SIG4",
+      "model": "ZBF6-0808710",
+      "orientation": "unresolved",
+      "stack": "SIGNALS",
+      "position": 4
+    },
+    {
+      "component": "SIG5",
+      "terminal": "UNMAPPED",
+      "label": "SIG5",
+      "model": "ZBF6-0808710",
+      "orientation": "unresolved",
+      "stack": "SIGNALS",
+      "position": 5
+    },
+    {
+      "component": "SIG6",
+      "terminal": "UNMAPPED",
+      "label": "SIG6",
+      "model": "ZBF6-0808710",
+      "orientation": "unresolved",
+      "stack": "SIGNALS",
+      "position": 6
+    },
+    {
+      "component": "SIG7",
+      "terminal": "UNMAPPED",
+      "label": "SIG7",
+      "model": "ZBF6-0808710",
+      "orientation": "unresolved",
+      "stack": "SIGNALS",
+      "position": 7
+    },
+    {
+      "component": "SIG8",
+      "terminal": "UNMAPPED",
+      "label": "SIG8",
+      "model": "ZBF6-0808710",
+      "orientation": "unresolved",
+      "stack": "SIGNALS",
+      "position": 8
+    },
+    {
+      "component": "TB01",
+      "terminal": "UNMAPPED",
+      "label": "TB01",
+      "model": "ZBF6-0808710",
+      "orientation": "unresolved",
+      "stack": "TERMINALS",
+      "position": 1
+    },
+    {
+      "component": "TB02",
+      "terminal": "UNMAPPED",
+      "label": "TB02",
+      "model": "ZBF6-0808710",
+      "orientation": "unresolved",
+      "stack": "TERMINALS",
+      "position": 2
+    },
+    {
+      "component": "TB03",
+      "terminal": "UNMAPPED",
+      "label": "TB03",
+      "model": "ZBF6-0808710",
+      "orientation": "unresolved",
+      "stack": "TERMINALS",
+      "position": 3
+    },
+    {
+      "component": "TB04",
+      "terminal": "UNMAPPED",
+      "label": "TB04",
+      "model": "ZBF6-0808710",
+      "orientation": "unresolved",
+      "stack": "TERMINALS",
+      "position": 4
+    },
+    {
+      "component": "TB05",
+      "terminal": "UNMAPPED",
+      "label": "TB05",
+      "model": "ZBF6-0808710",
+      "orientation": "unresolved",
+      "stack": "TERMINALS",
+      "position": 5
+    },
+    {
+      "component": "TB06",
+      "terminal": "UNMAPPED",
+      "label": "TB06",
+      "model": "ZBF6-0808710",
+      "orientation": "unresolved",
+      "stack": "TERMINALS",
+      "position": 6
+    },
+    {
+      "component": "KR01",
+      "terminal": "UNMAPPED",
+      "label": "KR01",
+      "model": "ZBF6-0808710",
+      "orientation": "unresolved",
+      "stack": "RELAYS",
+      "position": 1
+    },
+    {
+      "component": "KR02",
+      "terminal": "UNMAPPED",
+      "label": "KR02",
+      "model": "ZBF6-0808710",
+      "orientation": "unresolved",
+      "stack": "RELAYS",
+      "position": 2
+    },
+    {
+      "component": "KR03",
+      "terminal": "UNMAPPED",
+      "label": "KR03",
+      "model": "ZBF6-0808710",
+      "orientation": "unresolved",
+      "stack": "RELAYS",
+      "position": 3
+    },
+    {
+      "component": "TBAC-L1",
+      "terminal": "UNMAPPED",
+      "label": "AC-L1",
+      "model": "ZBF6-0808710",
+      "orientation": "unresolved",
+      "stack": "AC-UP",
+      "position": 1
+    },
+    {
+      "component": "TBAC-L2",
+      "terminal": "UNMAPPED",
+      "label": "AC-L2",
+      "model": "ZBF6-0808710",
+      "orientation": "unresolved",
+      "stack": "AC-UP",
+      "position": 2
+    },
+    {
+      "component": "TBAC-L3",
+      "terminal": "UNMAPPED",
+      "label": "AC-L3",
+      "model": "ZBF6-0808710",
+      "orientation": "unresolved",
+      "stack": "AC-UP",
+      "position": 3
+    },
+    {
+      "component": "TBAC-R1",
+      "terminal": "UNMAPPED",
+      "label": "AC-R1",
+      "model": "ZBF6-0808710",
+      "orientation": "unresolved",
+      "stack": "AC-DN",
+      "position": 1
+    },
+    {
+      "component": "TBAC-R2",
+      "terminal": "UNMAPPED",
+      "label": "AC-R2",
+      "model": "ZBF6-0808710",
+      "orientation": "unresolved",
+      "stack": "AC-DN",
+      "position": 2
+    },
+    {
+      "component": "TBAC-R3",
+      "terminal": "UNMAPPED",
+      "label": "AC-R3",
+      "model": "ZBF6-0808710",
+      "orientation": "unresolved",
+      "stack": "AC-DN",
+      "position": 3
+    },
+    {
+      "component": "TBAC-R4",
+      "terminal": "UNMAPPED",
+      "label": "AC-R4",
+      "model": "ZBF6-0808710",
+      "orientation": "unresolved",
+      "stack": "AC-DN",
+      "position": 4
+    },
+    {
+      "component": "TBAC-R5",
+      "terminal": "UNMAPPED",
+      "label": "AC-R5",
+      "model": "ZBF6-0808710",
+      "orientation": "unresolved",
+      "stack": "AC-DN",
+      "position": 5
+    }
+  ],
+  "provenance": {
+    "face_orientation_verified": false
+  }
+}
