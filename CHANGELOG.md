@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Place individual CNC ZBF6 labels broad engraved face down on the bed, rotating each actual canted plane to the build surface. Preserve the original snap geometry and installed holder mapping.
+
 - Default the 32 individual CNC labels to the owner's provisional upper/0° holder
   mapping. Preserve canonical IDs, 20° faces and shortened AC engravings; export
   3MF and offline CAD inspection previews with the plate package. Physical fit

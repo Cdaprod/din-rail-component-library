@@ -57,6 +57,20 @@ class CantedZBF6Tests(unittest.TestCase):
                 zbf6.generate(data, qualify.SOURCE, out)
             self.assertFalse(out.exists())
 
+    def test_broad_face_down_places_canted_engraving_plane_on_bed(self):
+        cfg = dict(self.cfg, print_orientation="broad-face-down", max_stack=1,
+                   support_strategy="none", text_mode="engraved", text_depth_mm=.4)
+        for orientation in ("top", "bottom"):
+            with self.subTest(orientation=orientation):
+                row = {"label": "AC-L1", "orientation": orientation, "text_rotation_degrees": 0}
+                part = zbf6.stack_geometry([row], self.source, cfg)
+                bed = part.BoundingBox().zmin
+                contact = sum(f.Area() for f in part.Faces()
+                              if f.geomType() == "PLANE" and f.normalAt().z < -.99999
+                              and abs(f.Center().z - bed) < 1e-5)
+                self.assertGreater(contact, 20)
+                self.assertTrue(part.isValid())
+
 
 if __name__ == "__main__":
     unittest.main()

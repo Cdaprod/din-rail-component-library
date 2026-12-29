@@ -61,8 +61,10 @@ def read_manifest(path):
         raise ValueError("Manufacturing parameters outside supported envelope")
     if opts["text_mode"] not in ("engraved", "embossed"):
         raise ValueError("text_mode must be engraved or embossed")
-    if opts["print_orientation"] != "side-standing":
-        raise ValueError("Only side-standing is supported")
+    if opts["print_orientation"] not in ("side-standing", "broad-face-down"):
+        raise ValueError("Unknown print orientation")
+    if opts["print_orientation"] == "broad-face-down" and opts["support_strategy"] == "integrated":
+        raise ValueError("Broad-face-down requires independent labels")
     if opts["support_strategy"] not in ("integrated", "slicer", "none"):
         raise ValueError("Unknown support strategy")
     seen = set()
@@ -218,6 +220,15 @@ def stack_geometry(rows, source, cfg):
     labels = [label_solid(source, r["label"], r["orientation"], cfg,
                           r.get("text_rotation_degrees", 0))
               .translate((0, 0, i * pitch)) for i, r in enumerate(rows)]
+    if cfg["print_orientation"] == "broad-face-down":
+        if len(labels) != 1 or cfg["support_strategy"] == "integrated":
+            raise ValueError("Broad-face-down requires one independent label")
+        # Put the actual canted engraving plane on the bed. Its outward
+        # normal is (-cos(a), 0, +/-sin(a)) in the source coordinate frame.
+        angle = cfg["face_cant_degrees"]
+        rotation = -90 + angle if rows[0]["orientation"] == "top" else -90 - angle
+        label = labels[0].rotate((0, 0, 0), (0, 1, 0), rotation)
+        return cq.Compound.makeCompound([label])
     if cfg["support_strategy"] != "integrated":
         return cq.Compound.makeCompound(labels)
     bridges = []

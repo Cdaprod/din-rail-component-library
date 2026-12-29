@@ -11,9 +11,11 @@ Source: Cdaprod/project-CNC-machine PR #9 Proposed configuration (current local 
 
 The manifest preserves canonical component IDs. Physical engraving maps TBAC-L1..L3 to AC-L1..L3 and TBAC-R1..R5 to AC-R1..R5.
 
-The original Onshape ZBF6 source STEP remains the snap-leg geometry authority (SHA-256 de2773881edc9d538ff788221ad7da9e83d1b86910e5cb6904268090c58abfb4). Geometry parameters: experimental 20-degree canted paint-fill faces, subtractive 0.40 mm recessed lettering, 5.20 mm label bodies, side-standing orientation, four virtual columns, 8 mm column spacing. Slicer-generated support is not embedded; integrated between-label bridges are disabled.
+The original Onshape ZBF6 source STEP remains the snap-leg geometry authority (SHA-256 de2773881edc9d538ff788221ad7da9e83d1b86910e5cb6904268090c58abfb4). Geometry parameters: experimental 20-degree canted paint-fill faces, subtractive 0.40 mm recessed lettering, 5.20 mm label bodies, broad engraved face down on the build plate, four virtual columns, 8 mm column spacing. Slicer-generated support is not embedded; integrated between-label bridges are disabled.
 
 ## Reproducible build
+
+The current manufacturing placement rotates each canted engraved face onto the build plate, with the snap legs facing upward. The face is placed flat on the bed, not on the narrow side. This is independent of installed holder orientation.
 
 The owner provisionally assigns all 32 component IDs to the upper holder with
 0° text rotation. This convention is persisted in
@@ -40,7 +42,9 @@ Historical two-high coupons and older ZIPs are **not current production plate ou
 
 CAD validity does not establish physical fit, printed paint-fill legibility, support sufficiency, electrical continuity, snap retention or 3D-print qualification. Inspect in OrcaSlicer before any physical print.
 
-## Provisional upper-holder release
+## Historical side-standing release
+
+This earlier package and its G-code are superseded by the broad-face-down build.
 
 Source library revision `f8dfd22`; Cabinet Studio source
 `64f4a08b69b9a26e2159b42d4d1de06ce6e2460e`. Package:

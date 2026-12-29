@@ -9,7 +9,7 @@
     "plate_columns": 4,
     "support_strategy": "none",
     "face_cant_degrees": 20,
-    "print_orientation": "side-standing",
+    "print_orientation": "broad-face-down",
     "text_height_mm": 2.2,
     "text_relief_mm": 0.18,
     "text_mode": "engraved",
