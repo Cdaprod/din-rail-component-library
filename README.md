@@ -74,6 +74,6 @@ With the CNC repository checked out at the desired Proposed revision alongside t
 python scripts/build_cnc_labels.py --output exports/cnc-label-plates
 ```
 
-Use `--cnc /path/to/project-CNC-machine` for another checkout. Use a new output directory for each generation. The default generates component identifiers only; explicitly add `--include-ac-candidates` for a separate unapproved AC candidate plate. The workflow records input hashes and both repository revisions, and limits stacks to two labels. It does not fetch or switch branches, slice or print. Review physical fit and toolpaths before use.
+Use `--cnc /path/to/project-CNC-machine` for another checkout. Use a new output directory for each generation. The default generates component identifiers only; explicitly add `--include-ac-candidates` for a separate unapproved AC candidate plate. The workflow records input hashes and both repository revisions, limits stacks to two labels, and now **engraves 0.40 mm deep recessed paint-fill letters** by default (legacy embossed text remains opt-in). It does not fetch or switch branches, slice or print. Review physical fit and toolpaths before use.
 
 See [manufacturing details](docs/cnc-6040-proposed-zbf6-plates.md).
