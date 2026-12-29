@@ -46,6 +46,9 @@ CSV carries label records only, so CLI/default geometry settings apply.
 | face_cant_degrees | 0 | 0–10°, tilts central facing only, preserves legs |
 | print_orientation | side-standing | snap-leg profile lies in layer plane |
 | text_height_mm | 2.2 | auto-shrinks longer labels |
+| text_mode | engraved | `engraved` subtracts text pockets; `embossed` retains legacy raised option |
+| text_depth_mm | 0.40 | depth of engraved paint-fill cavities; flat face nominal backing 0.60 mm |
+| text_relief_mm | 0.18 | legacy embossed lettering relief only |
 | plate_spacing_mm | 8 | spacing between independently printable stacks |
 | plate_columns | 4 | virtual layout columns |
 
@@ -84,3 +87,7 @@ or actual manufacturer fit. Inspect OrcaSlicer toolpaths for 0.28 mm contacts,
 0.4 mm gaps, unsupported first layers above bridges, leg entry surfaces, and
 canted label clearance. Prototype on an unpowered loose terminal holder
 before any cabinet installation. Do not replace rated covers or separators.
+
+### Paint-fill engraving
+
+The default `text_mode: engraved` uses actual subtractive OpenCASCADE Boolean geometry, **not raised lettering**. At the nominal flat original face the 0.40 mm recess leaves approximately 0.20 mm of underlying wall. Inspect the STEP and OrcaSlicer toolpaths to ensure fine font strokes resolve at your nozzle width; long IDs auto-shrink and are not guaranteed legible. `text_mode: embossed` remains available for older manufacturing needs. Both top/bottom face orientation and fit require physical verification.
