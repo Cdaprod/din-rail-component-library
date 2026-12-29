@@ -8,7 +8,7 @@
     "plate_spacing_mm": 8,
     "plate_columns": 4,
     "support_strategy": "integrated",
-    "face_cant_degrees": 0,
+    "face_cant_degrees": 20,
     "print_orientation": "side-standing",
     "text_height_mm": 2.2,
     "text_relief_mm": 0.18,
@@ -21,7 +21,7 @@
       "terminal": "UNMAPPED",
       "label": "IN-L",
       "model": "ZBF6-0808710",
-      "orientation": "top",
+      "orientation": "unresolved",
       "stack": "AC-IN",
       "position": 1
     },
@@ -30,7 +30,7 @@
       "terminal": "UNMAPPED",
       "label": "IN-N",
       "model": "ZBF6-0808710",
-      "orientation": "top",
+      "orientation": "unresolved",
       "stack": "AC-IN",
       "position": 2
     },
@@ -39,7 +39,7 @@
       "terminal": "UNMAPPED",
       "label": "PS2-L",
       "model": "ZBF6-0808710",
-      "orientation": "top",
+      "orientation": "unresolved",
       "stack": "AC-IN",
       "position": 3
     },
@@ -48,7 +48,7 @@
       "terminal": "UNMAPPED",
       "label": "PS2-N",
       "model": "ZBF6-0808710",
-      "orientation": "top",
+      "orientation": "unresolved",
       "stack": "AC-IN",
       "position": 4
     },
@@ -57,7 +57,7 @@
       "terminal": "UNMAPPED",
       "label": "K1-L",
       "model": "ZBF6-0808710",
-      "orientation": "top",
+      "orientation": "unresolved",
       "stack": "AC-IN",
       "position": 5
     },
@@ -66,7 +66,7 @@
       "terminal": "UNMAPPED",
       "label": "K1-N",
       "model": "ZBF6-0808710",
-      "orientation": "top",
+      "orientation": "unresolved",
       "stack": "AC-IN",
       "position": 6
     },
@@ -75,7 +75,7 @@
       "terminal": "UNMAPPED",
       "label": "K1-L",
       "model": "ZBF6-0808710",
-      "orientation": "top",
+      "orientation": "unresolved",
       "stack": "AC-OUT",
       "position": 1
     },
@@ -84,7 +84,7 @@
       "terminal": "UNMAPPED",
       "label": "K1-N",
       "model": "ZBF6-0808710",
-      "orientation": "top",
+      "orientation": "unresolved",
       "stack": "AC-OUT",
       "position": 2
     },
@@ -93,7 +93,7 @@
       "terminal": "UNMAPPED",
       "label": "PS1-L",
       "model": "ZBF6-0808710",
-      "orientation": "top",
+      "orientation": "unresolved",
       "stack": "AC-OUT",
       "position": 3
     },
@@ -102,7 +102,7 @@
       "terminal": "UNMAPPED",
       "label": "PS1-N",
       "model": "ZBF6-0808710",
-      "orientation": "top",
+      "orientation": "unresolved",
       "stack": "AC-OUT",
       "position": 4
     },
@@ -111,7 +111,7 @@
       "terminal": "UNMAPPED",
       "label": "VFD-L",
       "model": "ZBF6-0808710",
-      "orientation": "top",
+      "orientation": "unresolved",
       "stack": "AC-OUT",
       "position": 5
     },
@@ -120,9 +120,12 @@
       "terminal": "UNMAPPED",
       "label": "VFD-N",
       "model": "ZBF6-0808710",
-      "orientation": "top",
+      "orientation": "unresolved",
       "stack": "AC-OUT",
       "position": 6
     }
-  ]
+  ],
+  "provenance": {
+    "face_orientation_verified": false
+  }
 }

@@ -21,7 +21,7 @@ GEOMETRY = {
     "plate_spacing_mm": 8.0,
     "plate_columns": 4,
     "support_strategy": "integrated",
-    "face_cant_degrees": 0,
+    "face_cant_degrees": 20,
     "print_orientation": "side-standing",
     "text_height_mm": 2.2,
     "text_relief_mm": 0.18,
@@ -53,7 +53,7 @@ def row(component: str, text: str, stack: str, position: int) -> dict:
         raise ValueError(f"Unsupported physical label text: {text!r}")
     return {
         "component": component, "terminal": "UNMAPPED", "label": text,
-        "model": "ZBF6-0808710", "orientation": "top",
+        "model": "ZBF6-0808710", "orientation": "unresolved",
         "stack": stack, "position": position,
     }
 

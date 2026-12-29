@@ -55,7 +55,7 @@ def read_manifest(path):
         opts[key] = int(opts[key])
     if not (5.0 <= opts["body_width_mm"] <= 6.0 and .2 <= opts["gap_mm"] <= 1.5
             and opts["plate_spacing_mm"] >= 2 and 1 <= opts["max_stack"] <= 100
-            and opts["plate_columns"] >= 1 and 0 <= opts["face_cant_degrees"] <= 10
+            and opts["plate_columns"] >= 1 and 0 <= opts["face_cant_degrees"] <= 20
             and .5 <= opts["text_height_mm"] <= 3 and .1 <= opts["text_relief_mm"] <= .5
             and .1 <= opts["text_depth_mm"] <= .45):
         raise ValueError("Manufacturing parameters outside supported envelope")
@@ -73,8 +73,13 @@ def read_manifest(path):
         r = {k: str(row[k]).strip() for k in FIELDS}
         if not all(r.values()) or r["model"] != opts["model"]:
             raise ValueError("Missing label value or unknown model")
-        if r["orientation"] not in ("top", "bottom"):
+        if r["orientation"] not in ("top", "bottom", "unresolved"):
             raise ValueError("Unknown label orientation")
+        if "text_rotation_degrees" in row:
+            rotation = int(row["text_rotation_degrees"])
+            if rotation not in (0, 180):
+                raise ValueError("Text rotation must be 0 or 180 degrees")
+            r["text_rotation_degrees"] = rotation
         r["position"] = int(r["position"])
         key = (r["stack"], r["position"])
         if r["position"] < 1 or key in seen:
@@ -123,11 +128,13 @@ def source_profile(path, body_width):
     return shape
 
 
-def label_solid(source, label, orientation, cfg):
+def label_solid(source, label, orientation, cfg, text_rotation_degrees=0):
     """Cut paint-fill text cavities (or legacy embossed text) on the central face."""
     shape = source
     height = cfg["body_width_mm"]
     angle = cfg["face_cant_degrees"]
+    if orientation not in ("top", "bottom") or text_rotation_degrees not in (0, 180):
+        raise ValueError("Resolve installed orientation and text rotation before generating")
     normal = (-1., 0., 0.)
     surface_x = 0.
     if angle:
@@ -153,12 +160,13 @@ def label_solid(source, label, orientation, cfg):
             outward = cq.Vector(*normal)
             center = cq.Vector(surface_x, 3.2, height / 2)
             start = center - outward.multiply(depth)
-            plane = cq.Plane(origin=start, xDir=(0, 1, 0), normal=normal)
+            plane = cq.Plane(origin=start, xDir=(0, 1 if text_rotation_degrees == 0 else -1, 0),
+                             normal=normal)
             # Extend beyond the face for a reliable Boolean without deepening it.
             extrusion = depth + .040
         else:
             plane = cq.Plane(origin=(surface_x + .045, 3.2, height / 2),
-                             xDir=(0, 1, 0), normal=normal)
+                             xDir=(0, 1 if text_rotation_degrees == 0 else -1, 0), normal=normal)
             extrusion = cfg["text_relief_mm"] + .045
         for ratio in (1., .9, .8, .7, .6, .5, .4):
             font = cq.Workplane(plane).text(
@@ -205,7 +213,8 @@ def groups(data):
 def stack_geometry(rows, source, cfg):
     width, gap = cfg["body_width_mm"], cfg["gap_mm"]
     pitch = width + gap
-    labels = [label_solid(source, r["label"], r["orientation"], cfg)
+    labels = [label_solid(source, r["label"], r["orientation"], cfg,
+                          r.get("text_rotation_degrees", 0))
               .translate((0, 0, i * pitch)) for i, r in enumerate(rows)]
     if cfg["support_strategy"] != "integrated":
         return cq.Compound.makeCompound(labels)
@@ -226,6 +235,13 @@ def stack_geometry(rows, source, cfg):
 
 def generate(data, source_step, output):
     """No physical build plate; only XY-placed manufacturing solids."""
+    unresolved = [r["component"] for r in data["labels"] if r["orientation"] == "unresolved"]
+    if unresolved:
+        raise ValueError("Resolve installed orientation before generation: " + ", ".join(unresolved))
+    if data["manufacturing"]["face_cant_degrees"] and any(
+        "text_rotation_degrees" not in r for r in data["labels"]
+    ):
+        raise ValueError("Specify installed text rotation for every canted label")
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     cfg = data["manufacturing"]

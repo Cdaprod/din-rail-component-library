@@ -43,7 +43,7 @@ CSV carries label records only, so CLI/default geometry settings apply.
 | gap_mm | 0.40 | interface spacing |
 | max_stack | 5 | maximum labels per connected strip |
 | support_strategy | integrated | integrated / slicer / none |
-| face_cant_degrees | 0 | 0–10°, tilts central facing only, preserves legs |
+| face_cant_degrees | 0 | 0–20° experimental; tilts the central face, preserving the source solid |
 | print_orientation | side-standing | snap-leg profile lies in layer plane |
 | text_height_mm | 2.2 | auto-shrinks longer labels |
 | text_mode | engraved | `engraved` subtracts text pockets; `embossed` retains legacy raised option |
@@ -60,6 +60,39 @@ adjacent solids by 0.02 mm to yield one solid per connected stack. Slicer/none
 create separate individual labels, and slicer support must then be enabled
 in the slicer; the CAD file does not create an OrcaSlicer project or support
 settings.
+
+### Experimental 20° installed variants
+
+The archived owner STEP is the flat snap-leg authority. The generator adds
+a canted central face to that source; it does not rotate or scale the legs.
+For `top` and `bottom`, the face normals have opposite Z components in the
+side-standing print frame. The added face projects up to 2.073 mm forward
+of the original face at 20°. Check holder and adjacent-component clearance:
+preserving the source solid does not establish installed fit.
+
+`orientation` is the intended installed holder variant (`top`, `bottom`
+or `unresolved`), independent of `print_orientation`. Canted generation
+requires an explicit per-label `text_rotation_degrees` of 0 or 180 in the
+face plane. The experimental coupon assumes the lower holder rotates the
+label 180° in that plane. This is a reading-frame hypothesis, not a measured
+holder transform. The CNC manifests leave every holder assignment unresolved;
+generation stops until those assignments and rotations are supplied. Canonical
+IDs and AC abbreviations are unchanged.
+
+Generate inspection coupons and self-contained CAD views:
+
+```sh
+python scripts/qualify_canted_zbf6.py --output /path/to/new-canted-review
+```
+
+The output includes separate upper/lower two-high STEP, STL and 3MF coupons,
+`inspection.html` and `validation.json`. The report measures face normals,
+perpendicular recess depth, sampled backing, original material preservation
+and body separation. The inspection includes a side section, a section
+overlaid with the original leg profile, and two-high views. The samples do not
+establish physical retention, installed reading direction, clearance or
+breakaway strength. Review the rendered variants and confirm holder mapping
+before preparing any full plate or approving a physical print.
 
 Outputs in the requested directory:
 

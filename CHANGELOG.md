@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add experimental opposing 20° ZBF6 face variants and explicit text rotation.
+  Hold CNC plate generation until installed holder assignments are resolved;
+  provide separate two-high inspection coupons without changing the source STEP.
 - Shorten the eight CNC AC label engravings to AC-L/R identifiers while retaining canonical component IDs and stack assignments.
 - Measure engraving depth from the face without the former 0.015 mm inward allowance. Add a separate F01 / AC-L1 two-high coupon and validated manufacturing package.
 

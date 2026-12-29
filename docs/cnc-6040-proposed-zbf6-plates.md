@@ -1,5 +1,13 @@
 # CNC-6040 proposed ZBF6 plate sets (2026-12-28)
 
+**Current hold:** the prior flat `986dccf` bundle is historical. The current
+manifests specify experimental 20° faces but leave installed holder orientation
+unresolved. Generation is blocked until each holder variant and text rotation
+are supplied. Review the separate canted coupons and
+[orientation contract](zbf6-manufacturing.md#experimental-20-installed-variants)
+before preparing a full plate. Do not use the historical commands below to
+produce a canted plate without resolving that mapping.
+
 **Source authority:** [CNC Cabinet Studio PR #9](https://github.com/Cdaprod/project-CNC-machine/pull/9), proposed project `cabinet-studio/projects/cnc-6040.json` at head `64f4a08b69b9a26e2159b42d4d1de06ce6e2460e`. Rail 1 candidates come from `cabinet-studio/manufacturing/rail1-ac-label-candidates.csv`.
 
 Two deliberately separate proposed batches:
@@ -29,7 +37,7 @@ python scripts/zbf6_labels.py generate \
 CadQuery/OpenCASCADE is required according to the library's requirements. These commands generate the named STEP assembly, printable STL and manufacturing report for each batch. **No physical plate solid** is included in the STEP/STL; printable objects are independently placed at Z=0.
 
 Important exclusions:
-- Studio physical terminal landing and printed label face top/bottom orientation are **unverified**. The manifest uses `UNMAPPED` and a provisional `top` orientation.
+- Studio physical terminal landing and installed label orientation are **unverified**. Current manifests use `UNMAPPED` and `unresolved`.
 - Actual ZBF6 clip compatibility and text legibility are unverified.
 - The 12 Rail 1 AC candidate texts are **not approved physical wiring labels**; do not install them until the appropriate terminal assignment and electrical review are complete.
 - Do not infer wire connectivity or energization permission from generated text.

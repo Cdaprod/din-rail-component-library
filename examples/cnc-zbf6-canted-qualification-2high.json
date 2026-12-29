@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "manufacturing": {
+    "model": "ZBF6-0808710",
+    "body_width_mm": 5.2,
+    "gap_mm": 0.4,
+    "max_stack": 2,
+    "plate_spacing_mm": 8,
+    "plate_columns": 4,
+    "support_strategy": "integrated",
+    "face_cant_degrees": 20,
+    "print_orientation": "side-standing",
+    "text_height_mm": 2.2,
+    "text_relief_mm": 0.18,
+    "text_mode": "engraved",
+    "text_depth_mm": 0.4
+  },
+  "provenance": {
+    "purpose": "experimental installed orientation inspection",
+    "installation_mapping_verified": false,
+    "reading_assumption": "lower holder rotates label 180 degrees in its face plane"
+  },
+  "labels": [
+    {
+      "component": "F01",
+      "terminal": "UNMAPPED",
+      "label": "F01",
+      "model": "ZBF6-0808710",
+      "orientation": "top",
+      "stack": "UPPER",
+      "position": 1,
+      "text_rotation_degrees": 0
+    },
+    {
+      "component": "TBAC-L1",
+      "terminal": "UNMAPPED",
+      "label": "AC-L1",
+      "model": "ZBF6-0808710",
+      "orientation": "top",
+      "stack": "UPPER",
+      "position": 2,
+      "text_rotation_degrees": 0
+    },
+    {
+      "component": "F01",
+      "terminal": "UNMAPPED",
+      "label": "F01",
+      "model": "ZBF6-0808710",
+      "orientation": "bottom",
+      "stack": "LOWER",
+      "position": 1,
+      "text_rotation_degrees": 180
+    },
+    {
+      "component": "TBAC-L1",
+      "terminal": "UNMAPPED",
+      "label": "AC-L1",
+      "model": "ZBF6-0808710",
+      "orientation": "bottom",
+      "stack": "LOWER",
+      "position": 2,
+      "text_rotation_degrees": 180
+    }
+  ]
+}

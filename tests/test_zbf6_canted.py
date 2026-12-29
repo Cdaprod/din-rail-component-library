@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: MIT
+"""Canted face BREP and unresolved installation regressions."""
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import zbf6_labels as zbf6
+import qualify_canted_zbf6 as qualify
+import cnc_proposed_labels as cnc
+
+
+class CantedZBF6Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.source = zbf6.source_profile(qualify.SOURCE, 5.2)
+        cls.cfg = dict(zbf6.DEFAULTS, face_cant_degrees=20, max_stack=2)
+
+    def test_opposing_face_normals_and_perpendicular_recess(self):
+        results = []
+        for orientation, rotation in (("top", 0), ("bottom", 180)):
+            with self.subTest(orientation=orientation):
+                _, result = qualify.inspect(self.source, "AC-L1", orientation, self.cfg, rotation)
+                self.assertAlmostEqual(result["face_cant_degrees"], 20)
+                self.assertAlmostEqual(result["normal_depth_mm"][0], .4)
+                self.assertGreater(result["sampled_backing_mm"][0], .19)
+                self.assertAlmostEqual(result["original_material_removed_mm3"], 0)
+                results.append(result["face_normal"][2])
+        self.assertLess(results[0] * results[1], 0)
+
+    def test_unresolved_installation_cannot_generate(self):
+        self.assertEqual(cnc.row("TBAC-L1", "TBAC-L1", "AC-UP", 1)["orientation"], "unresolved")
+        data = zbf6.read_manifest(ROOT / "examples/cnc-6040-proposed-component-labels-2high.json")
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "unapproved"
+            with self.assertRaisesRegex(ValueError, "Resolve installed orientation"):
+                zbf6.generate(data, qualify.SOURCE, out)
+            self.assertFalse(out.exists())
+
+    def test_coupon_reading_frames_are_explicit(self):
+        data = zbf6.read_manifest(qualify.MANIFEST)
+        self.assertEqual(data["manufacturing"]["face_cant_degrees"], 20)
+        self.assertFalse(data["provenance"]["installation_mapping_verified"])
+        for row in data["labels"]:
+            self.assertEqual(row["text_rotation_degrees"], 0 if row["orientation"] == "top" else 180)
+        self.assertTrue(all(len(rows) == 2 for _, rows in zbf6.groups(data)))
+
+
+if __name__ == "__main__":
+    unittest.main()
