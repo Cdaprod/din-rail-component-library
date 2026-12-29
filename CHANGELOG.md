@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Shorten the eight CNC AC label engravings to AC-L/R identifiers while retaining canonical component IDs and stack assignments.
+- Measure engraving depth from the face without the former 0.015 mm inward allowance. Add a separate F01 / AC-L1 two-high coupon and validated manufacturing package.
+
 ## 0.6.0 (prototype)
 - Add DR-009 dual-leg device identification markers at nominal 5.2, 6.2 and 8.2 mm pitches.
 - Parameterize face, leg spacing, insertion depth, roots, ramps, barbs and optional engraving; validate gap, envelope and two shoulders in source and STEP.

@@ -40,7 +40,15 @@ CATEGORIES = (
     (re.compile(r"^TBAC-R\d+$"), "AC-DN"),
 )
 
+# Physical engraving only. Component IDs and stack assignments remain canonical.
+ENGRAVED_TEXT = {
+    **{f"TBAC-L{i}": f"AC-L{i}" for i in range(1, 4)},
+    **{f"TBAC-R{i}": f"AC-R{i}" for i in range(1, 6)},
+}
+
 def row(component: str, text: str, stack: str, position: int) -> dict:
+    if text == component:
+        text = ENGRAVED_TEXT.get(component, text)
     if not (1 <= len(text) <= 8):
         raise ValueError(f"Unsupported physical label text: {text!r}")
     return {

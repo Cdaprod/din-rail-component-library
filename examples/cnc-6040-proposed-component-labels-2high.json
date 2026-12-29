@@ -235,7 +235,7 @@
     {
       "component": "TBAC-L1",
       "terminal": "UNMAPPED",
-      "label": "TBAC-L1",
+      "label": "AC-L1",
       "model": "ZBF6-0808710",
       "orientation": "top",
       "stack": "AC-UP",
@@ -244,7 +244,7 @@
     {
       "component": "TBAC-L2",
       "terminal": "UNMAPPED",
-      "label": "TBAC-L2",
+      "label": "AC-L2",
       "model": "ZBF6-0808710",
       "orientation": "top",
       "stack": "AC-UP",
@@ -253,7 +253,7 @@
     {
       "component": "TBAC-L3",
       "terminal": "UNMAPPED",
-      "label": "TBAC-L3",
+      "label": "AC-L3",
       "model": "ZBF6-0808710",
       "orientation": "top",
       "stack": "AC-UP",
@@ -262,7 +262,7 @@
     {
       "component": "TBAC-R1",
       "terminal": "UNMAPPED",
-      "label": "TBAC-R1",
+      "label": "AC-R1",
       "model": "ZBF6-0808710",
       "orientation": "top",
       "stack": "AC-DN",
@@ -271,7 +271,7 @@
     {
       "component": "TBAC-R2",
       "terminal": "UNMAPPED",
-      "label": "TBAC-R2",
+      "label": "AC-R2",
       "model": "ZBF6-0808710",
       "orientation": "top",
       "stack": "AC-DN",
@@ -280,7 +280,7 @@
     {
       "component": "TBAC-R3",
       "terminal": "UNMAPPED",
-      "label": "TBAC-R3",
+      "label": "AC-R3",
       "model": "ZBF6-0808710",
       "orientation": "top",
       "stack": "AC-DN",
@@ -289,7 +289,7 @@
     {
       "component": "TBAC-R4",
       "terminal": "UNMAPPED",
-      "label": "TBAC-R4",
+      "label": "AC-R4",
       "model": "ZBF6-0808710",
       "orientation": "top",
       "stack": "AC-DN",
@@ -298,7 +298,7 @@
     {
       "component": "TBAC-R5",
       "terminal": "UNMAPPED",
-      "label": "TBAC-R5",
+      "label": "AC-R5",
       "model": "ZBF6-0808710",
       "orientation": "top",
       "stack": "AC-DN",

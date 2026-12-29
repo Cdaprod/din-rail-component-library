@@ -39,6 +39,28 @@ The source Onshape STEP digest remains `de2773881edc9d538ff788221ad7da9e83d1b869
 
 ## Paint-fill cavity correction
 
-The current manifests now set `text_mode: engraved` and `text_depth_mm: 0.40`. The library generator subtracts text glyph solids from the central labeling face, leaving recessed paint-fill cavities rather than raised relief. This is intended for acrylic paint pen filling. The source STEP has a nominal 0.60 mm central wall, so the 0.40 mm recess leaves approximately 0.20 mm of material behind the cavity. Geometry validation does not establish 0.4 mm nozzle lettering legibility. Verify the actual text toolpaths and fit in OrcaSlicer before printing.
+The current manifests now set `text_mode: engraved` and `text_depth_mm: 0.40`. The library generator subtracts text glyph solids from the central labeling face, leaving recessed paint-fill cavities rather than raised relief. The source STEP has a nominal 0.60 mm central wall, so the 0.40 mm recess leaves approximately 0.20 mm of material behind the cavity. The Boolean cutter extends outside the face for reliability; it does not add penetration to the configured depth. Geometry validation does not establish 0.4 mm nozzle lettering legibility. Verify the actual text toolpaths and fit in OrcaSlicer before printing.
+
+## Short AC engraving and qualification coupon
+
+The eight canonical IDs `TBAC-L1`–`TBAC-L3` and `TBAC-R1`–`TBAC-R5`
+are engraved as `AC-L1`–`AC-L3` and `AC-R1`–`AC-R5`. Only the
+physical text changes. Component IDs, terminal associations, stack positions
+and source provenance remain unchanged. The mapping is applied by
+`scripts/cnc_proposed_labels.py` and is reflected in the checked-in manifest.
+
+Generate the complete plate and a separate two-high F01 / AC-L1 coupon:
+
+```sh
+python scripts/package_cnc_zbf6.py --output /path/to/new-revision-directory
+```
+
+The output directory must not exist. The adjacent ZIP includes STEP, STL,
+3MF, self-contained orthographic previews, input manifests, sampled depth and
+backing checks, provenance and SHA-256 sums. Its provenance records the
+checkout revision; generate from a clean committed checkout for release.
+The coupon changes only its own stack assignment. It is not an approved
+print or evidence of terminal fit, paint filling or breakaway strength.
+Inspect OrcaSlicer toolpaths and obtain separate physical approval.
 
 The packaged STEP and STL plate sets were regenerated and validated locally, with separate AC candidates remaining unapproved for physical installation. Regenerate later batches with `scripts/build_cnc_labels.py` against the intended CNC Proposed project checkout.

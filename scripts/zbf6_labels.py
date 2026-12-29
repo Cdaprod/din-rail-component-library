@@ -152,9 +152,10 @@ def label_solid(source, label, orientation, cfg):
             depth = cfg["text_depth_mm"]
             outward = cq.Vector(*normal)
             center = cq.Vector(surface_x, 3.2, height / 2)
-            start = center - outward.multiply(depth + .015)
+            start = center - outward.multiply(depth)
             plane = cq.Plane(origin=start, xDir=(0, 1, 0), normal=normal)
-            extrusion = depth + .055
+            # Extend beyond the face for a reliable Boolean without deepening it.
+            extrusion = depth + .040
         else:
             plane = cq.Plane(origin=(surface_x + .045, 3.2, height / 2),
                              xDir=(0, 1, 0), normal=normal)
