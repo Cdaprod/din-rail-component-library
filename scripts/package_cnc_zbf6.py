@@ -102,15 +102,27 @@ def preview(folder, coupon):
     mesh = trimesh.load_mesh(folder / "cabinet-labels.stl")
     axis = (1, 2) if coupon else (0, 1)
     triangles = mesh.triangles
+    colors = "#72bad8"
     if coupon:
         triangles = triangles[mesh.face_normals[:, 0] < -.5]
+        # Show recessed floors darker than the front face in this projection.
+        x = triangles[:, :, 0].mean(axis=1)
+        order = np.argsort(-x)
+        triangles = triangles[order]
+        shade = np.clip((x[order] - mesh.bounds[0, 0]) / .4, 0, 1)
+        colors = np.column_stack((.45 - .32 * shade, .73 - .48 * shade,
+                                  .85 - .48 * shade, np.ones(len(shade))))
     polygons = triangles[:, :, list(axis)]
     fig, ax = plt.subplots(figsize=(9, 5))
-    ax.add_collection(PolyCollection(polygons, facecolors="#72bad8", edgecolors="none"))
+    ax.add_collection(PolyCollection(polygons, facecolors=colors, edgecolors="none",
+                                     antialiaseds=False))
     ax.autoscale()
     ax.set_aspect("equal")
     ax.set_xlabel("Y (mm)" if coupon else "X (mm)")
     ax.set_ylabel("Z (mm)" if coupon else "Y (mm)")
+    if coupon:
+        # The lettering plane's local up direction is -Z in print orientation.
+        ax.invert_yaxis()
     fig.tight_layout()
     image = io.BytesIO()
     fig.savefig(image, format="png", dpi=140)
