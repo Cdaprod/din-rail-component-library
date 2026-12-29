@@ -199,6 +199,8 @@ def groups(data):
         by_name[label["stack"]].append(label)
     cfg = data["manufacturing"]
     limit = cfg["max_stack"] if cfg["support_strategy"] == "integrated" else 1
+    # Non-integrated output is always one independent label per assembly
+    # member; no stack contacts or vertical label-on-label printing.
     result = []
     for name in sorted(by_name):
         rows = sorted(by_name[name], key=lambda r: r["position"])
@@ -266,6 +268,11 @@ def generate(data, source_step, output):
     assembly.export(str(step))
     cq.exporters.export(cq.Compound.makeCompound(objs), str(stl))
     result = cq.importers.importStep(str(step)).solids().vals()
+    if cfg["support_strategy"] != "integrated":
+        if any(len(stack["labels"]) != 1 for stack in report_stacks):
+            raise ValueError("Non-integrated plate unexpectedly contains stacked labels")
+        if len(result) != len(data["labels"]):
+            raise ValueError("Unstacked STEP must have exactly one solid per label")
     if not result or not all(obj.isValid() for obj in result):
         raise ValueError("STEP round-trip invalid")
     report = {
