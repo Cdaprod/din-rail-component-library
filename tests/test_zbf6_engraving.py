@@ -45,7 +45,7 @@ class EngravedZBF6Tests(unittest.TestCase):
 
     def test_ac_engraving_mapping_preserves_identity_and_stack(self):
         manifest = zbf6.read_manifest(
-            ROOT / "examples/cnc-6040-proposed-component-labels-2high.json")
+            ROOT / "examples/cnc-6040-proposed-component-labels-single.json")
         expected = {
             **{f"TBAC-L{i}": f"AC-L{i}" for i in range(1, 4)},
             **{f"TBAC-R{i}": f"AC-R{i}" for i in range(1, 6)},
@@ -84,15 +84,51 @@ class EngravedZBF6Tests(unittest.TestCase):
                 self.assertAlmostEqual(xs[0], .4, places=5)
                 self.assertGreaterEqual(xs[1] - xs[0], .19999)
 
-    def test_manifest_declares_engraving_and_two_high(self):
+    def test_manifest_declares_engraving_and_unstacked(self):
         for filename in ("cnc-6040-proposed-component-labels-2high.json",
-                         "cnc-6040-proposed-ac-candidates-UNAPPROVED-2high.json"):
+                         "cnc-6040-proposed-ac-candidates-UNAPPROVED-single.json"):
             with self.subTest(manifest=filename):
                 data = zbf6.read_manifest(ROOT / "examples" / filename)
                 self.assertEqual(data["manufacturing"]["text_mode"], "engraved")
                 self.assertAlmostEqual(data["manufacturing"]["text_depth_mm"], .4)
-                self.assertEqual(data["manufacturing"]["max_stack"], 2)
-                self.assertTrue(all(len(rows) <= 2 for _, rows in zbf6.groups(data)))
+                self.assertEqual(data["manufacturing"]["max_stack"], 1)
+                self.assertEqual(data["manufacturing"]["support_strategy"], "none")
+                self.assertEqual(len(zbf6.groups(data)), len(data["labels"]))
+                self.assertTrue(all(len(rows) == 1 for _, rows in zbf6.groups(data)))
+
+
+    def test_unstacked_rows_keep_individual_identity_and_ac_abbreviations(self):
+        from collections import Counter
+        manifest = zbf6.read_manifest(
+            ROOT / "examples/cnc-6040-proposed-component-labels-single.json")
+        self.assertEqual(len(manifest["labels"]), 32)
+        self.assertTrue(all(r["orientation"] == "unresolved" for r in manifest["labels"]))
+        self.assertEqual(
+            Counter(r["component"] for r in manifest["labels"]),
+            Counter({r["component"]: 1 for r in manifest["labels"]}))
+        for stack_name, rows in zbf6.groups(manifest):
+            self.assertEqual(len(rows), 1, stack_name)
+        expected = {**{f"TBAC-L{i}": f"AC-L{i}" for i in range(1, 4)},
+                    **{f"TBAC-R{i}": f"AC-R{i}" for i in range(1, 6)}}
+        for r in manifest["labels"]:
+            if r["component"] in expected:
+                self.assertEqual(r["label"], expected[r["component"]])
+
+    def test_nonintegrated_mode_cannot_create_vertical_bridges(self):
+        cfg = dict(zbf6.DEFAULTS, support_strategy="none", max_stack=1)
+        rows = [
+            {"component": "F01", "label": "F01", "orientation": "top",
+             "text_rotation_degrees": 0, "stack": "FUSES", "position": 1},
+            {"component": "F02", "label": "F02", "orientation": "top",
+             "text_rotation_degrees": 0, "stack": "FUSES", "position": 2},
+        ]
+        groups = zbf6.groups({"labels": rows, "manufacturing": cfg})
+        self.assertEqual(len(groups), 2)
+        for _, group in groups:
+            self.assertEqual(len(group), 1)
+            solid = zbf6.stack_geometry(group, self.source, cfg)
+            self.assertEqual(len(solid.Solids()), 1)
+            self.assertLessEqual(solid.BoundingBox().zlen, 5.2 + 1e-5)
 
 
 if __name__ == "__main__":
