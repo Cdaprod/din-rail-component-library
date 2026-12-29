@@ -8,14 +8,15 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_ORIENTATION_MAP = ROOT / "examples/cnc-zbf6-provisional-upper-holder-map.json"
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--cnc", type=Path, default=ROOT.parent / "project-CNC-machine")
     p.add_argument("--output", type=Path, default=ROOT / "exports" / "cnc-label-plates")
     p.add_argument("--include-ac-candidates", action="store_true")
-    p.add_argument("--orientation-map", type=Path,
-                   help="JSON mapping canonical IDs to installed top/bottom and 0/180 text rotation")
+    p.add_argument("--orientation-map", type=Path, default=DEFAULT_ORIENTATION_MAP,
+                   help="JSON mapping canonical IDs to holder direction and 0/180 text rotation")
     a = p.parse_args()
     cnc = a.cnc.resolve()
     studio = cnc / "cabinet-studio"
@@ -28,7 +29,9 @@ def main():
         return subprocess.check_output(["git", "-C", str(path), "rev-parse", "HEAD"], text=True).strip()
     provenance = {"cnc_commit": git(cnc), "library_commit": git(ROOT),
                   "project_sha256": hashlib.sha256(project.read_bytes()).hexdigest(),
-                  "candidate_csv_sha256": hashlib.sha256(candidates.read_bytes()).hexdigest()}
+                  "candidate_csv_sha256": hashlib.sha256(candidates.read_bytes()).hexdigest(),
+                  "orientation_map_sha256": hashlib.sha256(a.orientation_map.read_bytes()).hexdigest(),
+                  "holder_fit_verified": False}
     manifests = output / "manifests"
     subprocess.run([sys.executable, str(ROOT / "scripts/cnc_proposed_labels.py"),
                     "--project", str(project), "--candidates-csv", str(candidates),
@@ -59,7 +62,11 @@ def main():
         if unresolved:
             p.error("Unverified installed label orientation/rotation: "
                     + ", ".join(unresolved)
-                    + ". Supply --orientation-map after holder verification.")
+                    + ". Supply --orientation-map with the owner's holder assignments.")
+        data.setdefault("provenance", {}).update({
+            "holder_mapping_source": a.orientation_map.name,
+            "holder_fit_verified": False,
+        })
         manifest_path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
         dest = output / name
         subprocess.run([sys.executable, str(ROOT / "scripts/zbf6_labels.py"), "generate",

@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
+import io
 import json
 import subprocess
 import sys
@@ -11,9 +13,58 @@ import zipfile
 from pathlib import Path
 
 import cadquery as cq
+import numpy as np
 import trimesh
+from trimesh.exchange.threemf import export_3MF
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def write_inspection(folder: Path, name: str) -> None:
+    """Export the validated plate and render the actual mesh, without changing CAD."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.collections import PolyCollection
+
+    mesh = trimesh.load_mesh(folder / "cabinet-labels.stl")
+    parts = sorted(mesh.split(only_watertight=False), key=lambda p: tuple(p.bounds[0][:2]))
+    scene = trimesh.Scene()
+    for i, part in enumerate(parts, 1):
+        scene.add_geometry(part, node_name=f"label-{i:02d}", geom_name=f"label-{i:02d}")
+    three_mf = folder / (name + "-Plate.3mf")
+    three_mf.write_bytes(export_3MF(scene))
+    restored = trimesh.load_scene(three_mf)
+    if len(restored.geometry) != len(parts):
+        raise ValueError("3MF object count differs from STL")
+    if not np.isclose(restored.to_geometry().volume, mesh.volume, rtol=1e-5):
+        raise ValueError("3MF volume differs from STL")
+
+    fig, axes = plt.subplots(1, 2, figsize=(14, 7), gridspec_kw={"width_ratios": [2, 1]})
+    for ax, obj, title in ((axes[0], mesh, "Independent plate"),
+                           (axes[1], parts[0], "One label · CAD mesh")):
+        tri = obj.triangles
+        view = np.array([-1., -1., 1.4]); view /= np.linalg.norm(view)
+        right = np.cross([0., 0., 1.], view); right /= np.linalg.norm(right)
+        up = np.cross(view, right)
+        normals = obj.face_normals
+        visible = normals @ view > 1e-9
+        tri, normals = tri[visible], normals[visible]
+        order = np.argsort(tri.mean(axis=1) @ view)
+        xy = np.stack((tri @ right, tri @ up), axis=-1)
+        shade = .48 + .48 * np.maximum(0, normals @ view)
+        colors = np.column_stack((shade * .40, shade * .75, shade * .89))
+        ax.add_collection(PolyCollection(xy[order], facecolors=colors[order], edgecolors="none"))
+        ax.autoscale(); ax.set_aspect("equal"); ax.set_title(title); ax.axis("off")
+    fig.tight_layout()
+    image = io.BytesIO(); fig.savefig(image, format="png", dpi=130, facecolor="white"); plt.close(fig)
+    encoded = base64.b64encode(image.getvalue()).decode()
+    (folder / "inspection.html").write_text(
+        '<!doctype html><meta charset="utf-8"><title>ZBF6 plate inspection</title>'
+        '<h1>Provisional upper-holder plate</h1><p>20° face, 0° text rotation. '
+        'CAD mesh preview; physical fit and reading direction remain unverified. '
+        'Open this file offline to inspect the plate.</p>'
+        f'<img style="max-width:100%" alt="Plate and individual label" src="data:image/png;base64,{encoded}">')
 
 
 def sha256(path: Path) -> str:
@@ -69,8 +120,9 @@ def main() -> None:
     p.add_argument("--output", type=Path, required=True,
                    help="New output directory, with a matching ZIP produced alongside it")
     p.add_argument("--include-ac-candidates", action="store_true")
-    p.add_argument("--orientation-map", type=Path, required=True,
-                   help="Verified canonical-ID holder direction and text rotation JSON")
+    p.add_argument("--orientation-map", type=Path,
+                   default=ROOT / "examples/cnc-zbf6-provisional-upper-holder-map.json",
+                   help="Canonical-ID holder direction and text rotation JSON (default: provisional upper map)")
     args = p.parse_args()
     target = args.output.resolve()
     if target.exists() or target.with_suffix(".zip").exists():
@@ -100,6 +152,7 @@ def main() -> None:
             renamed.rename(standard)
         try:
             evidence[folder_name] = verify_single_plate(folder, len(manifest["labels"]))
+            write_inspection(folder, folder_name)
         finally:
             for ext in ("step", "stl"):
                 (folder / ("cabinet-labels." + ext)).rename(

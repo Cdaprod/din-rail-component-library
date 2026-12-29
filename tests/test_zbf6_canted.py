@@ -32,7 +32,8 @@ class CantedZBF6Tests(unittest.TestCase):
 
     def test_unresolved_installation_cannot_generate(self):
         self.assertEqual(cnc.row("TBAC-L1", "TBAC-L1", "AC-UP", 1)["orientation"], "unresolved")
-        data = zbf6.read_manifest(ROOT / "examples/cnc-6040-proposed-component-labels-2high.json")
+        data = zbf6.read_manifest(ROOT / "examples/cnc-6040-proposed-component-labels-single.json")
+        data["labels"][0]["orientation"] = "unresolved"
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "unapproved"
             with self.assertRaisesRegex(ValueError, "Resolve installed orientation"):

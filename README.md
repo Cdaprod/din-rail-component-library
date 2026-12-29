@@ -72,17 +72,15 @@ DR-009 is a separate family of small replacement label tags, with two opposed ra
 The CNC Proposed workflow retains canonical component IDs, engraved paint-fill
 lettering, the original ZBF6 snap-leg geometry and separate AC candidates.
 
-Experimental 20° face variants require an explicit verified top/bottom installed
-holder orientation and text rotation for each component before manufacturing.
-The generator refuses unresolved mapping rather than guessing.
+The default map assigns all 32 components to the upper holder with 0° text
+rotation and a 20° face. This is the owner's provisional convention; physical
+fit and reading direction remain unverified. The generator refuses unresolved mappings.
 
-With both repositories checked out alongside one another, supply a verified
-per-component JSON mapping and run:
+With both repositories checked out alongside one another, run:
 
 ```sh
 python scripts/package_cnc_zbf6.py \
   --cnc ../project-CNC-machine \
-  --orientation-map /path/to/verified-holder-map.json \
   --output exports/cnc-zbf6-individual-release
 ```
 

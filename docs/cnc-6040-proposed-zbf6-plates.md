@@ -15,24 +15,24 @@ The original Onshape ZBF6 source STEP remains the snap-leg geometry authority (S
 
 ## Reproducible build
 
-The Proposed project does not yet assign actual installed upper/lower holder orientation and 0/180-degree reading rotation per label. The source manifests correctly leave these as unresolved and block fabrication rather than guessing.
+The owner provisionally assigns all 32 component IDs to the upper holder with
+0° text rotation. This convention is persisted in
+`examples/cnc-zbf6-provisional-upper-holder-map.json`; physical fit and installed
+reading direction remain unverified. The 20° face and 0.40 mm engraving are
+manufacturing parameters, not proof of fit. The eight TBAC IDs retain their
+canonical keys and engrave AC-L1..L3 / AC-R1..R5.
 
-Supply a verified JSON map keyed by canonical component ID, with entries in this format (illustrative examples only, not approved mappings):
-
-```json
-{
-  "F01": {"orientation": "top", "text_rotation_degrees": 0},
-  "TBAC-L1": {"orientation": "bottom", "text_rotation_degrees": 180}
-}
-```
-
-Every included label must have an entry. Then run:
+## Reproducible build
 
 ```sh
-python scripts/package_cnc_zbf6.py --cnc ../project-CNC-machine --orientation-map /path/to/verified-holder-map.json --output /tmp/cnc-zbf6-individual
+python scripts/package_cnc_zbf6.py --cnc ../project-CNC-machine --output /tmp/cnc-zbf6-individual
 ```
 
-Add --include-ac-candidates only if the separate unapproved AC conductor candidate plate is needed and that batch's holder orientations are also resolved. The simpler scripts/build_cnc_labels.py generates STEP and STL without ZIP packaging.
+Use `--orientation-map /path/to/map.json` to override the default. Every included
+canonical ID must have an explicit `orientation` (`top` or `bottom`) and
+`text_rotation_degrees` (0 or 180). Add `--include-ac-candidates` only for the
+separate unapproved conductor batch, with its own complete mapping. The default
+map covers the 32 component labels only.
 
 The package validates exactly one valid STEP solid and separate watertight STL shell per label, non-overlapping XY plate footprints, SHA-256 digests and ZIP integrity. The source revision and inventory hashes are recorded. No physical plate solid is included.
 

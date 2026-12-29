@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Default the 32 individual CNC labels to the owner's provisional upper/0° holder
+  mapping. Preserve canonical IDs, 20° faces and shortened AC engravings; export
+  3MF and offline CAD inspection previews with the plate package. Physical fit
+  remains unverified.
 - Add experimental opposing 20° ZBF6 face variants and explicit text rotation.
   Hold CNC plate generation until installed holder assignments are resolved;
   provide separate two-high inspection coupons without changing the source STEP.

@@ -58,6 +58,7 @@ class EngravedZBF6Tests(unittest.TestCase):
             self.assertEqual(r["terminal"], "UNMAPPED")
             self.assertEqual(r["stack"], "AC-UP" if "-L" in r["component"] else "AC-DN")
             generated = cnc.row(r["component"], r["component"], r["stack"], r["position"])
+            generated.update({"orientation": "top", "text_rotation_degrees": 0})
             self.assertEqual(generated, r)
         self.assertEqual(sum(r["component"] in expected for r in manifest["labels"]), 8)
         self.assertEqual(cnc.row("OTHER", "OTHER", "S", 1)["label"], "OTHER")
@@ -85,7 +86,7 @@ class EngravedZBF6Tests(unittest.TestCase):
                 self.assertGreaterEqual(xs[1] - xs[0], .19999)
 
     def test_manifest_declares_engraving_and_unstacked(self):
-        for filename in ("cnc-6040-proposed-component-labels-2high.json",
+        for filename in ("cnc-6040-proposed-component-labels-single.json",
                          "cnc-6040-proposed-ac-candidates-UNAPPROVED-single.json"):
             with self.subTest(manifest=filename):
                 data = zbf6.read_manifest(ROOT / "examples" / filename)
@@ -102,7 +103,13 @@ class EngravedZBF6Tests(unittest.TestCase):
         manifest = zbf6.read_manifest(
             ROOT / "examples/cnc-6040-proposed-component-labels-single.json")
         self.assertEqual(len(manifest["labels"]), 32)
-        self.assertTrue(all(r["orientation"] == "unresolved" for r in manifest["labels"]))
+        mapping = json.loads((ROOT / "examples/cnc-zbf6-provisional-upper-holder-map.json").read_text())
+        self.assertEqual(set(mapping), {r["component"] for r in manifest["labels"]})
+        for r in manifest["labels"]:
+            self.assertEqual(mapping[r["component"]],
+                             {"orientation": "top", "text_rotation_degrees": 0})
+            self.assertEqual(r["orientation"], "top")
+            self.assertEqual(r["text_rotation_degrees"], 0)
         self.assertEqual(
             Counter(r["component"] for r in manifest["labels"]),
             Counter({r["component"]: 1 for r in manifest["labels"]}))
