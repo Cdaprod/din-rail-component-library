@@ -25,6 +25,8 @@ GEOMETRY = {
     "print_orientation": "side-standing",
     "text_height_mm": 2.2,
     "text_relief_mm": 0.18,
+    "text_mode": "engraved",
+    "text_depth_mm": 0.40,
 }
 # Same category selection as Cabinet Studio, extended to include the 8
 # proposed AC terminal blocks. Planned/unknown entries are deliberately
