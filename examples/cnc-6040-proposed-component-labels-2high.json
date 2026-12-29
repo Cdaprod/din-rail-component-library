@@ -11,7 +11,9 @@
     "face_cant_degrees": 0,
     "print_orientation": "side-standing",
     "text_height_mm": 2.2,
-    "text_relief_mm": 0.18
+    "text_relief_mm": 0.18,
+    "text_mode": "engraved",
+    "text_depth_mm": 0.4
   },
   "labels": [
     {
