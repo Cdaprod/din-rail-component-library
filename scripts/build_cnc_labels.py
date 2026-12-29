@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate two-high CNC label plates from a local Cabinet Studio checkout."""
+"""Generate individual unstacked CNC label plates from a local Cabinet Studio checkout."""
 import argparse
 import hashlib
 import json
@@ -31,14 +31,14 @@ def main():
     subprocess.run([sys.executable, str(ROOT / "scripts/cnc_proposed_labels.py"),
                     "--project", str(project), "--candidates-csv", str(candidates),
                     "--output", str(manifests)], check=True)
-    batches = [("components", "cnc-6040-proposed-component-labels-2high.json")]
+    batches = [("components", "cnc-6040-proposed-component-labels-single.json")]
     if a.include_ac_candidates:
-        batches.append(("AC-UNAPPROVED", "cnc-6040-proposed-ac-candidates-UNAPPROVED-2high.json"))
+        batches.append(("AC-UNAPPROVED", "cnc-6040-proposed-ac-candidates-UNAPPROVED-single.json"))
     for name, manifest in batches:
         dest = output / name
         subprocess.run([sys.executable, str(ROOT / "scripts/zbf6_labels.py"), "generate",
                         "--input", str(manifests / manifest), "--output", str(dest),
-                        "--max-stack", "2", "--support", "integrated"], check=True)
+                        "--max-stack", "1", "--support", "none"], check=True)
         for ext in ("step", "stl"):
             (dest / ("cabinet-labels." + ext)).rename(dest / (name + "-Plate." + ext))
     (output / "provenance.json").write_text(json.dumps(provenance, indent=2) + "\n")
