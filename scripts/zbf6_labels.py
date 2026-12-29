@@ -21,7 +21,8 @@ DEFAULTS = {
     "max_stack": 5, "plate_spacing_mm": 8.0, "plate_columns": 4,
     "support_strategy": "integrated", "face_cant_degrees": 0.0,
     "print_orientation": "side-standing", "text_height_mm": 2.2,
-    "text_relief_mm": 0.18,
+    "text_relief_mm": 0.18, "text_mode": "engraved",
+    "text_depth_mm": 0.40,
 }
 FIELDS = ("component", "terminal", "label", "model", "orientation", "stack", "position")
 
@@ -45,7 +46,8 @@ def read_manifest(path):
         raise ValueError("Expected schema_version 1 and labels array")
     opts = {**DEFAULTS, **data.get("manufacturing", {})}
     for key in ("body_width_mm", "gap_mm", "plate_spacing_mm",
-                "face_cant_degrees", "text_height_mm", "text_relief_mm"):
+                "face_cant_degrees", "text_height_mm", "text_relief_mm",
+                "text_depth_mm"):
         opts[key] = float(opts[key])
         if not math.isfinite(opts[key]):
             raise ValueError(key + " must be finite")
@@ -54,8 +56,11 @@ def read_manifest(path):
     if not (5.0 <= opts["body_width_mm"] <= 6.0 and .2 <= opts["gap_mm"] <= 1.5
             and opts["plate_spacing_mm"] >= 2 and 1 <= opts["max_stack"] <= 100
             and opts["plate_columns"] >= 1 and 0 <= opts["face_cant_degrees"] <= 10
-            and .5 <= opts["text_height_mm"] <= 3 and .1 <= opts["text_relief_mm"] <= .5):
+            and .5 <= opts["text_height_mm"] <= 3 and .1 <= opts["text_relief_mm"] <= .5
+            and .1 <= opts["text_depth_mm"] <= .45):
         raise ValueError("Manufacturing parameters outside supported envelope")
+    if opts["text_mode"] not in ("engraved", "embossed"):
+        raise ValueError("text_mode must be engraved or embossed")
     if opts["print_orientation"] != "side-standing":
         raise ValueError("Only side-standing is supported")
     if opts["support_strategy"] not in ("integrated", "slicer", "none"):
@@ -119,7 +124,7 @@ def source_profile(path, body_width):
 
 
 def label_solid(source, label, orientation, cfg):
-    """Emboss short text onto central face; optional wedge avoids the outer snap legs."""
+    """Cut paint-fill text cavities (or legacy embossed text) on the central face."""
     shape = source
     height = cfg["body_width_mm"]
     angle = cfg["face_cant_degrees"]
@@ -138,19 +143,39 @@ def label_solid(source, label, orientation, cfg):
         norm = math.sqrt(1 + gradient ** 2)
         normal = (-1 / norm, 0., -gradient / norm)
     if label:
-        plane = cq.Plane(origin=(surface_x + .045, 3.2, height / 2),
-                         xDir=(0, 1, 0), normal=normal)
+        engraved = cfg["text_mode"] == "engraved"
+        if engraved:
+            # The original central face is at X=0; its underlying wall is
+            # 0.6 mm thick. At 0.4 mm recess this retains ~0.2 mm of material.
+            # Locate cutter INSIDE the solid and extrude along the OUTWARD
+            # face normal, across the actual face. This works for canted faces.
+            depth = cfg["text_depth_mm"]
+            outward = cq.Vector(*normal)
+            center = cq.Vector(surface_x, 3.2, height / 2)
+            start = center - outward.multiply(depth + .015)
+            plane = cq.Plane(origin=start, xDir=(0, 1, 0), normal=normal)
+            extrusion = depth + .055
+        else:
+            plane = cq.Plane(origin=(surface_x + .045, 3.2, height / 2),
+                             xDir=(0, 1, 0), normal=normal)
+            extrusion = cfg["text_relief_mm"] + .045
         for ratio in (1., .9, .8, .7, .6, .5, .4):
             font = cq.Workplane(plane).text(
-                label, cfg["text_height_mm"] * ratio,
-                cfg["text_relief_mm"] + .045, font="Liberation Sans",
-                kind="bold", combine=False)
+                label, cfg["text_height_mm"] * ratio, extrusion,
+                font="Liberation Sans", kind="bold", combine=False)
             letters = font.solids().vals()
             if not letters:
                 continue
             b = cq.Compound.makeCompound(letters).BoundingBox()
             if b.ymin >= .75 and b.ymax <= 5.65 and b.zmin >= .25 and b.zmax <= height - .25:
-                shape = shape.fuse(*letters).clean()
+                volume_before = shape.Volume()
+                updated = shape.cut(*letters).clean() if engraved else shape.fuse(*letters).clean()
+                delta = volume_before - updated.Volume()
+                if engraved and delta <= .02:
+                    raise ValueError("No actual text cavity cut for: " + label)
+                if not updated.isValid() or len(updated.Solids()) != 1:
+                    raise ValueError("Invalid text Boolean operation: " + label)
+                shape = updated
                 break
         else:
             raise ValueError("Text does not fit ZBF6 face: " + label)
