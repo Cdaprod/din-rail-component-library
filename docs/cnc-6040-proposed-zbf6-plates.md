@@ -63,4 +63,17 @@ The coupon changes only its own stack assignment. It is not an approved
 print or evidence of terminal fit, paint filling or breakaway strength.
 Inspect OrcaSlicer toolpaths and obtain separate physical approval.
 
+The release bundle `exports/CNC-ZBF6-Engraved-986dccf.zip` was generated
+from `986dccf23366fa9525614f6e45731eb55ef71ad2`. Its SHA-256 is
+`858167b9c42de3bf99c81397787f3cd1ba61bece0e66ad0cee6454bc4e6e0e5a`.
+The plate STL SHA-256 is
+`b0064e822a77b3044aa6b3551444e33e8ee218a05f90532e51c96c84f541070a`;
+the coupon STL SHA-256 is
+`37d3fad3677df1598535624fcc48446506eac8de4b9516d22d7af2e77915034b`.
+Local validation sampled 129 plate glyph floors and eight coupon floors at
+0.40 mm depth. The plate contains 32 labels in 18 independent solids; the
+coupon contains one two-high solid. STEP and mesh validation and the
+round-trip 3MF volume comparison passed. These checks do not establish
+physical legibility or snap retention.
+
 The packaged STEP and STL plate sets were regenerated and validated locally, with separate AC candidates remaining unapproved for physical installation. Regenerate later batches with `scripts/build_cnc_labels.py` against the intended CNC Proposed project checkout.
