@@ -68,12 +68,28 @@ DR-009 is a separate family of small replacement label tags, with two opposed ra
 
 ## CNC cabinet label plates
 
-With the CNC repository checked out at the desired Proposed revision alongside this library, install the pinned requirements and run:
+**One independent label per plate object — not vertically stacked.**
+The CNC Proposed workflow retains canonical component IDs, engraved paint-fill
+lettering, the original ZBF6 snap-leg geometry and separate AC candidates.
+
+Experimental 20° face variants require an explicit verified top/bottom installed
+holder orientation and text rotation for each component before manufacturing.
+The generator refuses unresolved mapping rather than guessing.
+
+With both repositories checked out alongside one another, supply a verified
+per-component JSON mapping and run:
 
 ```sh
-python scripts/build_cnc_labels.py --output exports/cnc-label-plates
+python scripts/package_cnc_zbf6.py \
+  --cnc ../project-CNC-machine \
+  --orientation-map /path/to/verified-holder-map.json \
+  --output exports/cnc-zbf6-individual-release
 ```
 
-Use `--cnc /path/to/project-CNC-machine` for another checkout. Use a new output directory for each generation. The default generates component identifiers only; explicitly add `--include-ac-candidates` for a separate unapproved AC candidate plate. The workflow records input hashes and both repository revisions, limits stacks to two labels, and now **engraves 0.40 mm deep recessed paint-fill letters** by default (legacy embossed text remains opt-in). It does not fetch or switch branches, slice or print. Review physical fit and toolpaths before use.
+The default output contains 32 individual component labels. Add
+`--include-ac-candidates` only to generate the separate, unapproved
+12-label AC conductor batch. The workflow validates one STEP solid and one
+watertight STL shell per label, verifies ZIP checksums and records source hashes.
+It does not slice, deploy or print.
 
-See [manufacturing details](docs/cnc-6040-proposed-zbf6-plates.md).
+See [individual CNC labels](docs/cnc-6040-proposed-zbf6-plates.md).
