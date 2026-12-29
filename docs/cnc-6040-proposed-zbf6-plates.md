@@ -39,3 +39,21 @@ The package validates exactly one valid STEP solid and separate watertight STL s
 Historical two-high coupons and older ZIPs are **not current production plate outputs**.
 
 CAD validity does not establish physical fit, printed paint-fill legibility, support sufficiency, electrical continuity, snap retention or 3D-print qualification. Inspect in OrcaSlicer before any physical print.
+
+## Provisional upper-holder release
+
+Source library revision `f8dfd22`; Cabinet Studio source
+`64f4a08b69b9a26e2159b42d4d1de06ce6e2460e`. Package:
+`exports/CNC-ZBF6-Individual-f8dfd22-PROVISIONAL.zip`.
+
+- ZIP SHA-256: `069442cd15999b7e421f80c3b5c16dddf92e49288111e7e15ac99b70d1e098f2`
+- STL SHA-256: `13c50127e8eb55f4d24a9f33624cb5ba6d3160829ba4f248bc5303f183f68145`
+- Validation: 32 valid STEP solids, 32 watertight STL shells, no overlapping
+  XY footprints; 3MF object count and volume checked against STL.
+- Print Bay G-code SHA-256:
+  `98908044b1359ce6a8fabe22cba34cf9a48206c6672dc96924b1578bb375868b`.
+  Precision Bridges V4, 0.08 mm, Arachne, no generated supports. Orca reports
+  floating regions; review the toolpaths before any print. The archive receipt
+  confirmed source registration and linked G-code without a printer command.
+- Upper/0° is provisional. Physical holder fit and reading direction remain
+  unverified. No physical print was initiated.
