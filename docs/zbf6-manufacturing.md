@@ -94,6 +94,21 @@ establish physical retention, installed reading direction, clearance or
 breakaway strength. Review the rendered variants and confirm holder mapping
 before preparing any full plate or approving a physical print.
 
+The review bundle `exports/CNC-ZBF6-Canted-b9816f5-REVIEW.zip` was
+generated from source revision `b9816f536dd61504a03fcfb3bbba5ddf497cd8ea`.
+SHA-256: `050ef80f125e89483c0b8ae512cb0e23f12588373e4f96ee9feb5784f235fa9d`.
+It includes the input manifest, both CAD coupons, inspection view, sampled
+measurements, checksums and local Orca slicing evidence. Both bodies have
+0.40 mm measured separation before the integrated contacts are unioned.
+Sampled perpendicular cavity depth is 0.40 mm; sampled backing is at least
+1.330 mm in these canted coupons. The face adds substantial material forward
+of the original plane; verify enclosure clearance before proceeding.
+
+OrcaSlicer 2.5.0-rc sliced both at Precision V4 Bridges, 0.08 mm Arachne,
+0.4 mm nozzle, external support disabled. Estimates: upper 9m32s, lower
+9m03s, 0.26 g each. These are estimates, not print qualification. G-code
+hashes and profile fingerprints are in the bundle; no printer was contacted.
+
 Outputs in the requested directory:
 
 - `cabinet-labels.step`: named STEP assembly, no physical build plate;

@@ -47,6 +47,15 @@ class CantedZBF6Tests(unittest.TestCase):
             self.assertEqual(row["text_rotation_degrees"], 0 if row["orientation"] == "top" else 180)
         self.assertTrue(all(len(rows) == 2 for _, rows in zbf6.groups(data)))
 
+    def test_canted_generation_requires_explicit_text_rotation(self):
+        data = zbf6.read_manifest(qualify.MANIFEST)
+        del data["labels"][0]["text_rotation_degrees"]
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "unapproved"
+            with self.assertRaisesRegex(ValueError, "Specify installed text rotation"):
+                zbf6.generate(data, qualify.SOURCE, out)
+            self.assertFalse(out.exists())
+
 
 if __name__ == "__main__":
     unittest.main()
