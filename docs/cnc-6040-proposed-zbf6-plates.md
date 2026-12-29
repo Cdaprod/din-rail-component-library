@@ -36,3 +36,9 @@ Important exclusions:
 - OrcaSlicer toolpaths and the 0.4 mm separation micro-bridges must be inspected. Physical printing and fit require separate approval.
 
 The source Onshape STEP digest remains `de2773881edc9d538ff788221ad7da9e83d1b86910e5cb6904268090c58abfb4`, matching the existing library source archive.
+
+## Paint-fill cavity correction
+
+The current manifests now set `text_mode: engraved` and `text_depth_mm: 0.40`. The library generator subtracts text glyph solids from the central labeling face, leaving recessed paint-fill cavities rather than raised relief. This is intended for acrylic paint pen filling. The source STEP has a nominal 0.60 mm central wall, so the 0.40 mm recess leaves approximately 0.20 mm of material behind the cavity. Geometry validation does not establish 0.4 mm nozzle lettering legibility. Verify the actual text toolpaths and fit in OrcaSlicer before printing.
+
+The packaged STEP and STL plate sets were regenerated and validated locally, with separate AC candidates remaining unapproved for physical installation. Regenerate later batches with `scripts/build_cnc_labels.py` against the intended CNC Proposed project checkout.
