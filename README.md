@@ -65,3 +65,29 @@ The label flange is a separate top-layer union with the existing single-side rel
 
 ## V0.6 device-mounted markers
 DR-009 is a separate family of small replacement label tags, with two opposed ramped retaining legs and a central compliance gap. See [DR-009 dimensions and fit protocol](docs/snap-in-markers.md). All published presets are blank, provisional models; pitch is not a claim of brand compatibility.
+
+## CNC cabinet label plates
+
+**One independent label per plate object — not vertically stacked.**
+The CNC Proposed workflow retains canonical component IDs, engraved paint-fill
+lettering, the original ZBF6 snap-leg geometry and separate AC candidates.
+
+The default map assigns all 32 components to the upper holder with 0° text
+rotation and a 20° face. This is the owner's provisional convention; physical
+fit and reading direction remain unverified. The generator refuses unresolved mappings.
+
+With both repositories checked out alongside one another, run:
+
+```sh
+python scripts/package_cnc_zbf6.py \
+  --cnc ../project-CNC-machine \
+  --output exports/cnc-zbf6-individual-release
+```
+
+The default output contains 32 individual component labels. Add
+`--include-ac-candidates` only to generate the separate, unapproved
+12-label AC conductor batch. The workflow validates one STEP solid and one
+watertight STL shell per label, verifies ZIP checksums and records source hashes.
+It does not slice, deploy or print.
+
+See [individual CNC labels](docs/cnc-6040-proposed-zbf6-plates.md).

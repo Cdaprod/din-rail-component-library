@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+- Place individual CNC ZBF6 labels broad engraved face down on the bed, rotating each actual canted plane to the build surface. Preserve the original snap geometry and installed holder mapping.
+
+- Default the 32 individual CNC labels to the owner's provisional upper/0° holder
+  mapping. Preserve canonical IDs, 20° faces and shortened AC engravings; export
+  3MF and offline CAD inspection previews with the plate package. Physical fit
+  remains unverified.
+- Add experimental opposing 20° ZBF6 face variants and explicit text rotation.
+  Hold CNC plate generation until installed holder assignments are resolved;
+  provide separate two-high inspection coupons without changing the source STEP.
+- Shorten the eight CNC AC label engravings to AC-L/R identifiers while retaining canonical component IDs and stack assignments.
+- Measure engraving depth from the face without the former 0.015 mm inward allowance. Add a separate F01 / AC-L1 two-high coupon and validated manufacturing package.
+
 ## 0.6.0 (prototype)
 - Add DR-009 dual-leg device identification markers at nominal 5.2, 6.2 and 8.2 mm pitches.
 - Parameterize face, leg spacing, insertion depth, roots, ramps, barbs and optional engraving; validate gap, envelope and two shoulders in source and STEP.

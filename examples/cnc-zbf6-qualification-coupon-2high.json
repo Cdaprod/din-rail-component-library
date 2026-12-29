@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "manufacturing": {
+    "model": "ZBF6-0808710",
+    "body_width_mm": 5.2,
+    "gap_mm": 0.4,
+    "max_stack": 2,
+    "plate_spacing_mm": 8,
+    "plate_columns": 4,
+    "support_strategy": "integrated",
+    "face_cant_degrees": 0,
+    "print_orientation": "side-standing",
+    "text_height_mm": 2.2,
+    "text_relief_mm": 0.18,
+    "text_mode": "engraved",
+    "text_depth_mm": 0.4
+  },
+  "provenance": {
+    "batch": "qualification-coupon",
+    "source_manifest": "cnc-6040-proposed-component-labels-2high.json",
+    "physical_approval": false
+  },
+  "labels": [
+    {
+      "component": "F01",
+      "terminal": "UNMAPPED",
+      "label": "F01",
+      "model": "ZBF6-0808710",
+      "orientation": "top",
+      "stack": "QUALIFICATION",
+      "position": 1
+    },
+    {
+      "component": "TBAC-L1",
+      "terminal": "UNMAPPED",
+      "label": "AC-L1",
+      "model": "ZBF6-0808710",
+      "orientation": "top",
+      "stack": "QUALIFICATION",
+      "position": 2
+    }
+  ]
+}
