@@ -17,10 +17,10 @@ GEOMETRY = {
     "model": "ZBF6-0808710",
     "body_width_mm": 5.20,
     "gap_mm": 0.40,
-    "max_stack": 2,
+    "max_stack": 1,
     "plate_spacing_mm": 8.0,
     "plate_columns": 4,
-    "support_strategy": "integrated",
+    "support_strategy": "none",
     "face_cant_degrees": 20,
     "print_orientation": "side-standing",
     "text_height_mm": 2.2,
@@ -124,13 +124,13 @@ def main() -> int:
     comp, ac, review = generate(project, candidates)
     a.output.mkdir(parents=True, exist_ok=True)
     for name, obj in [
-        ("cnc-6040-proposed-component-labels-2high.json", comp),
-        ("cnc-6040-proposed-ac-candidates-UNAPPROVED-2high.json", ac),
+        ("cnc-6040-proposed-component-labels-single.json", comp),
+        ("cnc-6040-proposed-ac-candidates-UNAPPROVED-single.json", ac),
         ("manufacturing-review.json", review),
     ]:
         (a.output / name).write_text(json.dumps(obj, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"component_labels": len(comp["labels"]),
-                      "ac_candidate_labels": len(ac["labels"]), "max_stack": 2}))
+                      "ac_candidate_labels": len(ac["labels"]), "max_stack": 1}))
     return 0
 
 if __name__ == "__main__":
